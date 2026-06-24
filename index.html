@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English for Gamedev · Modular Programme · UnifyHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f1117;--panel:#171a22;--panel-2:#1d212b;
+    --line:#282d39;--line-bright:#363c4a;
+    --ink:#e9ecf2;--ink-dim:#99a1b2;--ink-faint:#646c7d;
+    --accent:#ffb43d;--accent-2:#4fd6ff;--accent-3:#ff5d9e;--green:#5be08a;
+    --grid:rgba(255,255,255,.02);--radius:6px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:34px 34px;}
+  .mono{font-family:'JetBrains Mono',monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* brand bar */
+  .topbar{display:flex;align-items:center;gap:14px;padding:14px 24px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:50}
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand .brand-mark{height:19px;width:auto;display:block;color:var(--ink)}
+  .footer-mark{height:16px;width:auto;display:inline-block;vertical-align:middle;color:var(--ink-faint)}
+  .topbar .tag{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);border:1px solid var(--line-bright);border-radius:4px;padding:5px 10px}
+
+  /* hero */
+  header.hero{border-bottom:1px solid var(--line)}
+  .hero-inner{padding:74px 0 58px}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:22px;display:flex;gap:10px;align-items:center}
+  .eyebrow::before{content:"";width:28px;height:1px;background:var(--accent)}
+  h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(2.3rem,5.6vw,4.2rem);line-height:1.03;letter-spacing:-.02em;margin-bottom:24px;max-width:17ch}
+  h1 .thin{display:block;font-weight:400;color:var(--ink-dim);font-size:.4em;letter-spacing:0;margin-top:16px;max-width:34ch}
+  .lede{max-width:660px;color:var(--ink-dim);font-size:1.1rem}
+  .meta-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);margin-top:46px;overflow:hidden}
+  .meta-cell{background:var(--panel);padding:16px 18px}
+  .meta-cell .k{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)}
+  .meta-cell .v{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.12rem;margin-top:4px}
+
+  section{padding:60px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:14px}
+  .sec-num{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);padding-top:4px;flex:none}
+  .sec-title{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.85rem;letter-spacing:-.01em}
+  .sec-sub{color:var(--ink-dim);max-width:720px;margin-bottom:34px}
+
+  /* how it works */
+  .build-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .build-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;border-top:3px solid var(--accent-2)}
+  .build-card.h{border-top-color:var(--green)}
+  .build-card h3{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.12rem;margin-bottom:8px}
+  .build-card p{color:var(--ink-dim);font-size:.95rem}
+  .build-card .t{display:inline-block;margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.08em;color:var(--ink);background:var(--panel-2);border:1px solid var(--line);border-radius:4px;padding:4px 9px;text-transform:uppercase}
+  .specs{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:18px}
+  .spec{background:var(--panel);padding:18px}
+  .spec .big{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.7rem;color:var(--accent-2);line-height:1}
+  .spec .lbl{font-size:.82rem;color:var(--ink-dim);margin-top:8px}
+
+  /* block index nav */
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+  .legend span{display:flex;align-items:center;gap:7px;font-size:.8rem;color:var(--ink-dim);font-family:'JetBrains Mono',monospace}
+  .legend i{width:11px;height:11px;border-radius:2px;display:inline-block}
+  .index-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .index-card{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent-2);border-radius:var(--radius);padding:14px 18px;cursor:pointer;text-align:left;color:inherit;font:inherit;transition:border-color .2s,background .2s;width:100%}
+  .index-card:hover{border-color:var(--line-bright);background:var(--panel-2)}
+  .index-card[data-g="shared"]{border-left-color:var(--green)}
+  .index-card[data-g="deep"]{border-left-color:var(--accent-3)}
+  .index-card .ic-tag{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.08em;color:var(--ink-faint);border:1px solid var(--line-bright);border-radius:3px;padding:3px 6px;flex:none}
+  .index-card .ic-title{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.98rem;flex:1}
+  .index-card .ic-arrow{color:var(--ink-faint);flex:none}
+  .index-group-label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim);margin:26px 0 12px;display:flex;align-items:center;gap:12px}
+  .index-group-label:first-child{margin-top:0}
+  .index-group-label::after{content:"";flex:1;height:1px;background:var(--line)}
+  .index-group-label .dot{width:9px;height:9px;border-radius:2px;flex:none}
+
+  /* a full block */
+  .block{scroll-margin-top:70px;padding:56px 0;border-bottom:1px solid var(--line)}
+  .block-top{display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap}
+  .block-tag{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;border-radius:4px;padding:5px 10px;flex:none;margin-top:6px}
+  .tg-role{color:var(--accent-2);border:1px solid var(--accent-2)}
+  .tg-shared{color:var(--green);border:1px solid var(--green)}
+  .tg-deep{color:var(--accent-3);border:1px solid var(--accent-3)}
+  .block h2{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(1.6rem,3.2vw,2.3rem);letter-spacing:-.01em;line-height:1.1}
+  .block .b-sub{color:var(--ink-dim);margin-top:6px;font-size:1.02rem}
+  .block .b-meta{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+  .b-chip{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink);background:var(--panel);border:1px solid var(--line-bright);border-radius:999px;padding:6px 12px}
+  .b-chip b{color:var(--accent)}
+  .b-blurb{color:var(--ink);font-size:1.02rem;max-width:780px;margin:24px 0 0}
+
+  .sub-h{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:34px 0 14px;display:flex;align-items:center;gap:10px}
+  .sub-h::before{content:"";width:18px;height:1px;background:var(--accent)}
+
+  /* outcomes */
+  .outcomes{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .outcome{background:var(--panel);padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+  .outcome .idx{font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:.9rem;flex:none;padding-top:2px}
+  .outcome p{font-size:.94rem}
+
+  /* modules */
+  .controls{display:flex;justify-content:flex-end;margin-bottom:12px}
+  .ctrl-btn{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);background:var(--panel);border:1px solid var(--line-bright);border-radius:4px;padding:7px 14px;cursor:pointer;transition:all .2s}
+  .ctrl-btn:hover{color:var(--accent);border-color:var(--accent)}
+  .module{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:12px;overflow:hidden;transition:border-color .2s}
+  .module:hover{border-color:var(--line-bright)}
+  .mod-head{display:flex;align-items:center;gap:18px;padding:18px 22px;cursor:pointer;user-select:none}
+  .mod-num{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.35rem;color:var(--accent);min-width:42px;flex:none}
+  .mod-titlewrap{flex:1;min-width:0}
+  .mod-title{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.12rem;letter-spacing:-.01em}
+  .mod-goal{font-size:.88rem;color:var(--ink-dim);margin-top:3px}
+  .mod-hours{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-faint);border:1px solid var(--line-bright);border-radius:3px;padding:4px 9px;white-space:nowrap;flex:none}
+  .mod-chev{transition:transform .25s;color:var(--ink-faint);flex:none}
+  .module.open .mod-chev{transform:rotate(90deg);color:var(--accent)}
+  .mod-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+  .module.open .mod-body{grid-template-rows:1fr}
+  .mod-body-inner{overflow:hidden}
+  .mod-grid{border-top:1px solid var(--line);padding:24px;display:grid;gap:18px}
+  .field .label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2);margin-bottom:7px;display:flex;align-items:center;gap:8px}
+  .field .label::before{content:"";width:6px;height:6px;background:var(--accent-2);border-radius:1px;display:inline-block}
+  .field p{font-size:.95rem;color:var(--ink)}
+  .field.func .label{color:var(--accent)}
+  .field.func .label::before{background:var(--accent)}
+  .field.materials .label{color:var(--accent-3)}
+  .field.materials .label::before{background:var(--accent-3)}
+  .field.output .label{color:var(--accent-3)}
+  .field.output .label::before{background:var(--accent-3)}
+  .field.hw .label{color:var(--ink-faint)}
+  .field.hw .label::before{background:var(--ink-faint)}
+  .tasklist{list-style:none;display:flex;flex-direction:column;gap:7px}
+  .tasklist li{font-size:.95rem;padding-left:20px;position:relative;color:var(--ink)}
+  .tasklist li::before{content:"\25B8";position:absolute;left:0;color:var(--accent)}
+  .kw{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--ink-dim);background:var(--panel-2);border:1px solid var(--line);border-radius:3px;padding:1px 7px;display:inline-block;margin:3px 4px 0 0}
+  .output-box{background:var(--panel-2);border:1px solid var(--line-bright);border-left:3px solid var(--accent-3);border-radius:3px;padding:13px 16px;font-size:.95rem}
+  .hw-text{font-size:.9rem;color:var(--ink-dim);font-style:italic}
+
+  /* vocab sets */
+  .vocab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .vset{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .vset h4{font-family:'Space Grotesk',sans-serif;font-size:.98rem;margin-bottom:11px;color:var(--accent-2);display:flex;align-items:center;gap:8px}
+  .vset h4 .vt{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-faint);border:1px solid var(--line-bright);padding:2px 6px;border-radius:3px;letter-spacing:.05em}
+  .vset .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .vchip{font-size:.84rem;background:var(--panel-2);border:1px solid var(--line);border-radius:3px;padding:3px 9px;color:var(--ink-dim)}
+
+  /* assessment */
+  .assess{background:linear-gradient(180deg,var(--panel),var(--panel-2));border:1px solid var(--line-bright);border-radius:var(--radius);padding:28px;position:relative;overflow:hidden}
+  .assess::after{content:"FINAL";position:absolute;top:16px;right:-32px;background:var(--accent);color:#0f1117;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:10px;letter-spacing:.2em;padding:4px 42px;transform:rotate(45deg)}
+  .assess h3{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;margin-bottom:8px}
+  .assess .as-sub{color:var(--ink-dim);margin-bottom:22px;max-width:70ch}
+  .assess-steps{display:grid;gap:12px;margin-bottom:20px}
+  .astep{display:flex;gap:16px;align-items:flex-start;background:rgba(0,0,0,.2);border:1px solid var(--line);border-radius:4px;padding:14px 16px}
+  .astep .num{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.2rem;color:var(--accent-2);flex:none}
+  .astep .ttl{font-family:'Space Grotesk',sans-serif;font-weight:600}
+  .astep p{font-size:.92rem;color:var(--ink-dim);margin-top:2px}
+  .assess .grade{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--ink-dim);border-top:1px dashed var(--line-bright);padding-top:16px;line-height:1.7}
+
+  .back-top{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);text-decoration:none;border:1px solid var(--line-bright);border-radius:4px;padding:7px 12px;transition:all .2s}
+  .back-top:hover{color:var(--accent);border-color:var(--accent)}
+
+  /* methodology */
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:8px}
+  .flow-step{background:var(--panel);border:1px solid var(--line);padding:22px 18px;position:relative}
+  .flow-step:not(:last-child){border-right:none}
+  .flow-step .n{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:.1em}
+  .flow-step h4{font-family:'Space Grotesk',sans-serif;font-size:1.02rem;margin:8px 0 6px}
+  .flow-step p{font-size:.88rem;color:var(--ink-dim)}
+  .flow-step .arrow{position:absolute;right:-9px;top:50%;transform:translateY(-50%);z-index:2;color:var(--accent);font-size:18px;background:var(--bg);padding:0 1px}
+  .levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:20px}
+  .level-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;position:relative}
+  .level-card::before{content:attr(data-tag);position:absolute;top:-1px;left:-1px;background:var(--accent);color:#0f1117;font-family:'JetBrains Mono',monospace;font-weight:600;font-size:11px;padding:4px 10px;border-radius:var(--radius) 0 var(--radius) 0}
+  .level-card.b2::before{background:var(--accent-2)}
+  .level-card.c1::before{background:var(--accent-3)}
+  .level-card h4{font-family:'Space Grotesk',sans-serif;font-size:1.02rem;margin:16px 0 8px}
+  .level-card p{font-size:.92rem;color:var(--ink-dim)}
+
+  /* packages / combos */
+  .combos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .combo{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column}
+  .combo .role{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin-bottom:6px}
+  .combo h4{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:600;margin-bottom:14px}
+  .combo ul{list-style:none;display:flex;flex-direction:column;gap:8px;flex:1}
+  .combo li{font-size:.88rem;padding-left:22px;position:relative;color:var(--ink)}
+  .combo li::before{content:"+";position:absolute;left:0;color:var(--accent-2);font-family:'JetBrains Mono',monospace;font-weight:600}
+  .combo li:first-child::before{content:"\25A0";color:var(--accent-2);font-size:.62rem;top:3px}
+  .combo .total{margin-top:16px;padding-top:13px;border-top:1px dashed var(--line-bright);font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--ink-dim);display:flex;justify-content:space-between}
+  .combo .total b{color:var(--accent)}
+  .pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .pkg{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;position:relative;overflow:hidden}
+  .pkg.featured{border-color:var(--accent);background:linear-gradient(180deg,rgba(255,180,61,.06),transparent 55%)}
+  .pkg .name{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.2rem;margin-bottom:4px}
+  .pkg .scope{font-size:.86rem;color:var(--ink-dim);margin-bottom:16px;min-height:42px}
+  .pkg .vol{font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--accent-2);margin-bottom:16px}
+  .pkg ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+  .pkg li{font-size:.88rem;padding-left:18px;position:relative;color:var(--ink)}
+  .pkg li::before{content:"\203A";position:absolute;left:0;color:var(--accent);font-weight:700}
+  .pkg .badge{position:absolute;top:16px;right:16px;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.1em;color:var(--bg);background:var(--accent);border-radius:4px;padding:4px 8px;text-transform:uppercase}
+
+  .cta{padding:68px 0 0;border-bottom:none;text-align:center}
+  .cta h2{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(1.6rem,3.5vw,2.4rem);max-width:22ch;margin:0 auto 16px;letter-spacing:-.01em}
+  .cta p{color:var(--ink-dim);max-width:56ch;margin:0 auto 28px}
+  .cta-line{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
+  .cta-line .pill{font-family:'JetBrains Mono',monospace;font-size:.82rem;border:1px solid var(--line-bright);border-radius:999px;padding:10px 18px;background:var(--panel);color:var(--ink)}
+  footer{padding:44px 0;text-align:center;color:var(--ink-faint);font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.05em}
+
+  @media(max-width:760px){
+    .build-grid,.combos,.pkgs,.outcomes,.index-grid{grid-template-columns:1fr}
+    .specs{grid-template-columns:1fr 1fr}
+    .flow{grid-template-columns:1fr}
+    .flow-step{border:1px solid var(--line)!important}
+    .flow-step .arrow{display:none}
+    .mod-head{flex-wrap:wrap;gap:10px}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><svg class="brand-mark" viewBox="0 0 131 19" fill="currentColor" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="UnifyHub"><path d="M11.5864 0.121383H15.379V11.7707C15.379 13.0787 15.0666 14.2232 14.4418 15.2042C13.8229 16.1852 12.9557 16.9501 11.8404 17.499C10.7251 18.0421 9.4259 18.3136 7.94273 18.3136C6.45372 18.3136 5.15156 18.0421 4.03627 17.499C2.92097 16.9501 2.05384 16.1852 1.43488 15.2042C0.815918 14.2232 0.506438 13.0787 0.506438 11.7707V0.121383H4.29903V11.4466C4.29903 12.1298 4.44793 12.7371 4.74574 13.2685C5.04938 13.7998 5.47564 14.2173 6.02453 14.521C6.57342 14.8246 7.21282 14.9764 7.94273 14.9764C8.67847 14.9764 9.31787 14.8246 9.86092 14.521C10.4098 14.2173 10.8332 13.7998 11.131 13.2685C11.4346 12.7371 11.5864 12.1298 11.5864 11.4466V0.121383ZM34.2433 0.121383V18.0596H30.9675L23.1633 6.76937H23.0319V18.0596H19.2393V0.121383H22.5677L30.3105 11.4028H30.4682V0.121383H34.2433ZM41.9093 0.121383V18.0596H38.1167V0.121383H41.9093ZM45.7696 18.0596V0.121383H57.6467V3.2483H49.5622V7.52264H56.8584V10.6496H49.5622V18.0596H45.7696ZM59.8866 0.121383H64.1346L68.225 7.84672H68.4002L72.4906 0.121383H76.7387L70.1958 11.7181V18.0596H66.4295V11.7181L59.8866 0.121383ZM80.1632 18.0596V0.121383H82.3354V8.10948H91.9001V0.121383H94.0723V18.0596H91.9001V10.0364H82.3354V18.0596H80.1632ZM110.933 0.121383H113.105V11.9984C113.105 13.2247 112.816 14.3195 112.238 15.283C111.666 16.2406 110.857 16.9968 109.812 17.5516C108.767 18.1004 107.54 18.3749 106.133 18.3749C104.726 18.3749 103.5 18.1004 102.454 17.5516C101.409 16.9968 100.597 16.2406 100.019 15.283C99.4472 14.3195 99.161 13.2247 99.161 11.9984V0.121383H101.333V11.8232C101.333 12.6991 101.526 13.4787 101.911 14.1619C102.297 14.8392 102.846 15.3735 103.558 15.7647C104.276 16.1501 105.135 16.3428 106.133 16.3428C107.132 16.3428 107.99 16.1501 108.708 15.7647C109.426 15.3735 109.975 14.8392 110.355 14.1619C110.74 13.4787 110.933 12.6991 110.933 11.8232V0.121383ZM118.183 18.0596V0.121383H124.454C125.704 0.121383 126.735 0.337436 127.546 0.769541C128.358 1.19581 128.962 1.77097 129.359 2.49504C129.756 3.21327 129.955 4.01033 129.955 4.88621C129.955 5.657 129.818 6.29347 129.543 6.79565C129.275 7.29783 128.918 7.6949 128.475 7.98686C128.037 8.27882 127.561 8.49487 127.047 8.63502V8.81019C127.596 8.84523 128.148 9.03792 128.702 9.38828C129.257 9.73863 129.721 10.2408 130.095 10.8948C130.469 11.5488 130.656 12.3488 130.656 13.2947C130.656 14.194 130.451 15.0027 130.042 15.7209C129.634 16.4392 128.988 17.0085 128.107 17.4289C127.225 17.8494 126.078 18.0596 124.665 18.0596H118.183ZM120.355 16.1326H124.665C126.083 16.1326 127.091 15.8582 127.686 15.3093C128.288 14.7546 128.589 14.083 128.589 13.2947C128.589 12.6875 128.434 12.1269 128.124 11.613C127.815 11.0933 127.374 10.6788 126.802 10.3693C126.229 10.054 125.552 9.89629 124.77 9.89629H120.355V16.1326ZM120.355 8.00438H124.384C125.038 8.00438 125.628 7.87591 126.154 7.61898C126.685 7.36206 127.105 7.00002 127.415 6.53288C127.73 6.06574 127.888 5.51685 127.888 4.88621C127.888 4.09792 127.613 3.42932 127.064 2.88043C126.516 2.3257 125.646 2.04834 124.454 2.04834H120.355V8.00438Z"/></svg></div>
+  <span class="tag mono">English for Gamedev</span>
+</div>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="eyebrow">Corporate English Programme · Game Development</div>
+    <h1>English for Gamedev Teams
+      <span class="thin">Role-specific courses and shared communication skills, built for the people who make games.</span>
+    </h1>
+    <p class="lede">A modular programme for game studios. Each course is assembled from focused 30-hour blocks: language for the work a specific role does every day, plus the communication skills shared across the whole studio. Speaking-first, vocabulary-driven, and built around the real situations of game production. Every block below opens to a full ten-module syllabus.</p>
+    <div class="meta-strip">
+      <div class="meta-cell"><div class="k">Block length</div><div class="v">30 ac. hrs</div></div>
+      <div class="meta-cell"><div class="k">Per block</div><div class="v">10 modules</div></div>
+      <div class="meta-cell"><div class="k">Focus</div><div class="v">Speaking-first</div></div>
+      <div class="meta-cell"><div class="k">Blocks</div><div class="v">11 + custom</div></div>
+      <div class="meta-cell"><div class="k">Domain</div><div class="v">Game dev</div></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num mono">01</span><h2 class="sec-title">How the programme works</h2></div>
+    <p class="sec-sub">Two kinds of blocks. <b>Role blocks</b> carry the profession-specific vocabulary and scenarios for one function. <b>Shared blocks</b> cover communication skills almost every role needs, so they're reused across courses. You choose the roles to cover; we assemble the path, without building each course from the ground up.</p>
+    <div class="build-grid">
+      <div class="build-card"><h3>Role blocks</h3><p>Profession-specific language and cases for one function: a QA tester writing repro steps, an artist running an art review, a producer reporting status, an analyst presenting metrics.</p><span class="t">role-specific · case-driven</span></div>
+      <div class="build-card h"><h3>Shared blocks</h3><p>Communication skills used by most roles: presenting and pitching, running meetings, working across teams, writing clearly. Built once, reused across every course.</p><span class="t">cross-role · high reuse</span></div>
+    </div>
+    <div class="specs">
+      <div class="spec"><div class="big">30</div><div class="lbl">academic hours per block, consistent across the catalogue</div></div>
+      <div class="spec"><div class="big">10</div><div class="lbl">modules per block, 3 hours per module</div></div>
+      <div class="spec"><div class="big">~70%</div><div class="lbl">speaking time: role-plays, simulations, live discussion</div></div>
+      <div class="spec"><div class="big">1+</div><div class="lbl">blocks combined in any mix that fits the team, one or more</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num mono">02</span><h2 class="sec-title">The block catalogue</h2></div>
+    <p class="sec-sub">Eleven ready blocks plus custom builds. Jump to any block below, then expand its modules to see the full syllabus: goal, vocabulary, functional language, authentic material, speaking tasks, final output and homework for all ten modules.</p>
+    <div class="legend">
+      <span><i style="background:var(--accent-2)"></i>Role block</span>
+      <span><i style="background:var(--green)"></i>Shared block</span>
+      <span><i style="background:var(--accent-3)"></i>Specialist block</span>
+    </div>
+    <div id="block-index"></div>
+  </div>
+</section>
+
+<!-- all blocks render here -->
+<div id="blocks"></div>
+
+<!-- example courses -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num mono">+</span><h2 class="sec-title">Sample role courses</h2></div>
+    <p class="sec-sub">A role course is one role block plus two or three shared blocks. The same shared blocks get reused across very different teams, which is what keeps the programme efficient to scale.</p>
+    <div class="combos">
+      <div class="combo"><div class="role">Course A</div><h4>Developer</h4><ul><li>English for Developers</li><li>Meetings &amp; Daily Communication</li><li>Cross-functional Collaboration</li><li>Email &amp; Async Writing</li></ul><div class="total"><span>4 blocks</span><b>120 ac. hrs</b></div></div>
+      <div class="combo"><div class="role">Course B</div><h4>Artist</h4><ul><li>English for Game Artists</li><li>Cross-functional Collaboration</li><li>Presentation &amp; Pitching</li></ul><div class="total"><span>3 blocks</span><b>90 ac. hrs</b></div></div>
+      <div class="combo"><div class="role">Course C</div><h4>Producer / PM</h4><ul><li>English for Producers &amp; PMs</li><li>Presentation &amp; Pitching</li><li>Meetings &amp; Daily Communication</li></ul><div class="total"><span>3 blocks</span><b>90 ac. hrs</b></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num mono">+</span><h2 class="sec-title">Shared methodology</h2></div>
+    <p class="sec-sub">Every block runs the same way: communicative and task-based, at least 70% learner speaking, anchored in authentic gamedev material. Each of the ten modules follows the same four-stage loop, and the same material scales across levels.</p>
+    <div class="flow">
+      <div class="flow-step"><div class="n mono">STAGE 01</div><h4>Authentic input</h4><p>A real industry talk, breakdown, doc or workplace scenario relevant to the role.</p><span class="arrow">→</span></div>
+      <div class="flow-step"><div class="n mono">STAGE 02</div><h4>Controlled practice</h4><p>Target vocabulary and sentence frames. Low-stakes, high-accuracy rehearsal.</p><span class="arrow">→</span></div>
+      <div class="flow-step"><div class="n mono">STAGE 03</div><h4>Freer speaking</h4><p>Role-plays and discussion. Spontaneous use, fluency over perfection.</p><span class="arrow">→</span></div>
+      <div class="flow-step"><div class="n mono">STAGE 04</div><h4>Professional task</h4><p>The module's realistic output: a review, pitch, stand-up, report or presentation.</p></div>
+    </div>
+    <div class="levels">
+      <div class="level-card b1" data-tag="B1"><h4>Foundation</h4><p>Pre-teach vocabulary, give sentence frames and prep time, accept shorter outputs. Correct in post-task feedback, not mid-flow.</p></div>
+      <div class="level-card b2" data-tag="B2"><h4>Working fluency</h4><p>Reduce scaffolding, add spontaneous role-play. Push for nuance: hedging, diplomatic disagreement, justifying under questioning.</p></div>
+      <div class="level-card c1" data-tag="C1"><h4>In mixed groups</h4><p>Assign C1 learners the lead / director / stakeholder roles. They scaffold weaker peers while stretching themselves.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num mono">+</span><h2 class="sec-title">Ways to roll it out</h2></div>
+    <p class="sec-sub">From a single team intensive to a studio-wide rollout. Because shared blocks are reused, larger packages cover more roles at a lower cost per learner.</p>
+    <div class="pkgs">
+      <div class="pkg"><div class="name">Intensive</div><div class="scope">One block for one team that needs a single, focused skill quickly.</div><div class="vol">1 block · 30 ac. hrs</div><ul><li>Single block of your choice</li><li>Role-specific or shared</li><li>Fastest to launch</li></ul></div>
+      <div class="pkg featured"><div class="badge">Most popular</div><div class="name">Role course</div><div class="scope">A full path for one position: a role block plus supporting shared blocks.</div><div class="vol">3–4 blocks · 90–120 ac. hrs</div><ul><li>One role + supporting shared blocks</li><li>Coherent path for a job family</li><li>Mix and match per team</li></ul></div>
+      <div class="pkg"><div class="name">Studio programme</div><div class="scope">Several role courses rolled out together across the studio.</div><div class="vol">Multiple courses · scaled</div><ul><li>Shared blocks reused across courses</li><li>Lower cost per learner</li><li>Consistent skills studio-wide</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Tell us the roles. We'll assemble the courses.</h2>
+    <p>Send us the positions you want to cover and your priority skills, and we'll put together the exact courses, with a sample syllabus for each block.</p>
+    <div class="cta-line">
+      <span class="pill mono">30 ac. hrs / block</span>
+      <span class="pill mono">10 modules each</span>
+      <span class="pill mono">speaking-first</span>
+      <span class="pill mono">fully modular</span>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap mono"><svg class="footer-mark" viewBox="0 0 131 19" fill="currentColor" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="UnifyHub"><path d="M11.5864 0.121383H15.379V11.7707C15.379 13.0787 15.0666 14.2232 14.4418 15.2042C13.8229 16.1852 12.9557 16.9501 11.8404 17.499C10.7251 18.0421 9.4259 18.3136 7.94273 18.3136C6.45372 18.3136 5.15156 18.0421 4.03627 17.499C2.92097 16.9501 2.05384 16.1852 1.43488 15.2042C0.815918 14.2232 0.506438 13.0787 0.506438 11.7707V0.121383H4.29903V11.4466C4.29903 12.1298 4.44793 12.7371 4.74574 13.2685C5.04938 13.7998 5.47564 14.2173 6.02453 14.521C6.57342 14.8246 7.21282 14.9764 7.94273 14.9764C8.67847 14.9764 9.31787 14.8246 9.86092 14.521C10.4098 14.2173 10.8332 13.7998 11.131 13.2685C11.4346 12.7371 11.5864 12.1298 11.5864 11.4466V0.121383ZM34.2433 0.121383V18.0596H30.9675L23.1633 6.76937H23.0319V18.0596H19.2393V0.121383H22.5677L30.3105 11.4028H30.4682V0.121383H34.2433ZM41.9093 0.121383V18.0596H38.1167V0.121383H41.9093ZM45.7696 18.0596V0.121383H57.6467V3.2483H49.5622V7.52264H56.8584V10.6496H49.5622V18.0596H45.7696ZM59.8866 0.121383H64.1346L68.225 7.84672H68.4002L72.4906 0.121383H76.7387L70.1958 11.7181V18.0596H66.4295V11.7181L59.8866 0.121383ZM80.1632 18.0596V0.121383H82.3354V8.10948H91.9001V0.121383H94.0723V18.0596H91.9001V10.0364H82.3354V18.0596H80.1632ZM110.933 0.121383H113.105V11.9984C113.105 13.2247 112.816 14.3195 112.238 15.283C111.666 16.2406 110.857 16.9968 109.812 17.5516C108.767 18.1004 107.54 18.3749 106.133 18.3749C104.726 18.3749 103.5 18.1004 102.454 17.5516C101.409 16.9968 100.597 16.2406 100.019 15.283C99.4472 14.3195 99.161 13.2247 99.161 11.9984V0.121383H101.333V11.8232C101.333 12.6991 101.526 13.4787 101.911 14.1619C102.297 14.8392 102.846 15.3735 103.558 15.7647C104.276 16.1501 105.135 16.3428 106.133 16.3428C107.132 16.3428 107.99 16.1501 108.708 15.7647C109.426 15.3735 109.975 14.8392 110.355 14.1619C110.74 13.4787 110.933 12.6991 110.933 11.8232V0.121383ZM118.183 18.0596V0.121383H124.454C125.704 0.121383 126.735 0.337436 127.546 0.769541C128.358 1.19581 128.962 1.77097 129.359 2.49504C129.756 3.21327 129.955 4.01033 129.955 4.88621C129.955 5.657 129.818 6.29347 129.543 6.79565C129.275 7.29783 128.918 7.6949 128.475 7.98686C128.037 8.27882 127.561 8.49487 127.047 8.63502V8.81019C127.596 8.84523 128.148 9.03792 128.702 9.38828C129.257 9.73863 129.721 10.2408 130.095 10.8948C130.469 11.5488 130.656 12.3488 130.656 13.2947C130.656 14.194 130.451 15.0027 130.042 15.7209C129.634 16.4392 128.988 17.0085 128.107 17.4289C127.225 17.8494 126.078 18.0596 124.665 18.0596H118.183ZM120.355 16.1326H124.665C126.083 16.1326 127.091 15.8582 127.686 15.3093C128.288 14.7546 128.589 14.083 128.589 13.2947C128.589 12.6875 128.434 12.1269 128.124 11.613C127.815 11.0933 127.374 10.6788 126.802 10.3693C126.229 10.054 125.552 9.89629 124.77 9.89629H120.355V16.1326ZM120.355 8.00438H124.384C125.038 8.00438 125.628 7.87591 126.154 7.61898C126.685 7.36206 127.105 7.00002 127.415 6.53288C127.73 6.06574 127.888 5.51685 127.888 4.88621C127.888 4.09792 127.613 3.42932 127.064 2.88043C126.516 2.3257 125.646 2.04834 124.454 2.04834H120.355V8.00438Z"/></svg> &nbsp;·&nbsp; ENGLISH FOR GAMEDEV · MODULAR PROGRAMME · CONFIDENTIAL PROPOSAL</div></footer>
+
+<script>
+/* ============================================================
+   UnifyHub - English for Gamedev
+   Full programme data: 11 blocks × 10 modules each.
+   Each block: meta, levels, outcomes, vocab sets, methodology
+   note, assessment, and 10 modules (goal / vocab / func /
+   materials + keywords / tasks / output / hw).
+   ============================================================ */
+
+const BLOCKS = [
+
+/* =========================================================
+   ROLE BLOCK 1 - DEVELOPERS
+   ========================================================= */
+{
+  id:"developers",
+  group:"role",
+  tag:"ROLE",
+  title:"English for Developers",
+  subtitle:"Code, architecture and technical collaboration in English",
+  level:"B1+",
+  audience:"Engineers / Programmers",
+  blurb:"Equips game programmers with the English they need to review code, discuss architecture, reason about trade-offs out loud, and work with teammates and external engine or vendor teams. The focus stays on the conversations engineers have daily (reviews, design discussions, debugging together, and explaining technical decisions to non-engineers), not abstract grammar.",
+  outcomes:[
+    "Walk a colleague through a code review, giving and receiving feedback clearly and diplomatically.",
+    "Explain an architecture or design decision and the reasoning behind it.",
+    "Reason about trade-offs out loud and argue for an approach under questioning.",
+    "Discuss bugs and debugging collaboratively: symptoms, hypotheses, root cause.",
+    "Communicate with external engine, SDK or vendor teams in writing and on calls.",
+    "Explain a technical constraint or decision to a non-technical stakeholder.",
+    "Give clear status updates and flag technical risk early."
+  ],
+  vocabSets:[
+    {h:"Codebase & change", tag:"CODE", chips:["refactor","tech debt","legacy code","merge conflict","branch","rollback","deploy","hotfix","regression","dependency"]},
+    {h:"Review & quality", tag:"REVIEW", chips:["code review","nit","blocker","approve","request changes","edge case","coverage","lint","readability","maintainability"]},
+    {h:"Architecture", tag:"DESIGN", chips:["module","interface","coupling","abstraction","scalable","bottleneck","pipeline","data flow","pattern","trade-off"]},
+    {h:"Reasoning phrases", tag:"PHRASES", chips:["the reason we went with…","if we do X, then Y","that's a fair point, but…","one thing I'd flag…","let's not over-engineer this"]}
+  ],
+  modules:[
+    {n:"01",title:"Your Stack, Role & Codebase",goal:"Introduce your role, tech stack and where you sit in the codebase.",vocab:"stack, codebase, module, service, front end / back end, engine, gameplay vs. tools, build, repository.",func:"Describing responsibility (\u201CI own the…\u201D, \u201CI mostly work on…\u201D); locating work (\u201Cit lives in the… layer\u201D); sequencing how a change ships.",materials:"Engineering blog posts from game studios; conference talk intros on team/tech setup.",keywords:["game studio engineering blog architecture","gamedev tech stack talk"],tasks:["Pair interview about each other's stack and role","Describe where your code sits in the project","Explain one system you own end to end"],output:"2-minute spoken intro: your role, stack, and how your work fits the codebase.",hw:"Record a 60-second description of one system you maintain."},
+    {n:"02",title:"Code Reviews: Giving Feedback",goal:"Give clear, prioritised, diplomatic feedback on someone's code.",vocab:"nit, blocker, request changes, approve, readability, naming, edge case, refactor, \u201Cnice to have\u201D vs. \u201Cmust fix\u201D.",func:"Softening (\u201Cone small thing\u2026\u201D, \u201Chave you considered\u2026\u201D); prioritising (\u201Cthe main issue is\u2026\u201D); praising specifically (\u201Cclean solution here\u201D).",materials:"Public pull-request threads on GitHub; engineering guides on code-review etiquette.",keywords:["good code review comments examples","code review best practices engineering blog"],tasks:["Comment on a sample diff with prioritised notes","Rephrase blunt feedback diplomatically","Separate blockers from nits"],output:"Run a spoken code review of a short sample, giving 3 prioritised, diplomatic notes.",hw:"Write 4 review comments on a sample diff: two blockers, two nits."},
+    {n:"03",title:"Code Reviews: Receiving & Responding",goal:"Receive review feedback, agree, ask, or push back respectfully.",vocab:"good catch, fair point, I'll address that, out of scope, follow-up ticket, defer, justify, intentional.",func:"Agreeing (\u201Cgood catch, fixing now\u201D); clarifying (\u201Cjust to make sure I understand\u2026\u201D); disagreeing politely (\u201CI hear you, but the reason is\u2026\u201D); deferring (\u201Clet's handle that in a follow-up\u201D).",materials:"Pull-request discussion threads; talks on healthy engineering culture.",keywords:["disagreeing in code review respectfully","engineering team feedback culture talk"],tasks:["Respond to tough review comments out loud","Defend an intentional choice","Negotiate what to fix now vs. later"],output:"Role-play a full review exchange (author + reviewer), then swap roles.",hw:"Record yourself responding to 3 difficult review comments."},
+    {n:"04",title:"Talking Through Architecture & Design",goal:"Explain a design and the reasoning, and compare options.",vocab:"coupling, abstraction, interface, scalable, bottleneck, over-engineering, YAGNI, premature optimization, trade-off.",func:"Explaining rationale (\u201Cthe reason we went with X\u2026\u201D); comparing (\u201CA is simpler, but B scales better\u201D); recommending (\u201CI'd lean towards\u2026\u201D).",materials:"Architecture-decision talks and write-ups; engine docs explaining system design.",keywords:["software architecture decision talk","game engine system design explained"],tasks:["Explain a system design to a peer","Compare two approaches and recommend one","Justify a design under questioning"],output:"Present a small design decision: the problem, two options, and your recommendation.",hw:"Write a 5-sentence design rationale for a recent decision."},
+    {n:"05",title:"Reasoning About Trade-offs",goal:"Weigh trade-offs out loud and argue an engineering position.",vocab:"trade-off, constraint, performance vs. readability, cost, risk, complexity, maintainability, \u201Cit depends\u201D.",func:"Conditional reasoning (\u201Cif we do X, then Y\u2026\u201D); hedging (\u201Cit depends on\u2026\u201D); weighing (\u201Con balance\u2026\u201D); conceding a point.",materials:"Engineering talks on technical decision-making; postmortems explaining trade-offs.",keywords:["engineering trade-offs talk","technical decision making postmortem"],tasks:["Argue both sides of a trade-off","Defend a position under pushback","Reach a decision as a pair"],output:"Lead a short trade-off discussion to a clear, justified decision.",hw:"Write a short note weighing two options for a real task."},
+    {n:"06",title:"Debugging Together",goal:"Discuss bugs collaboratively: symptoms, hypotheses, root cause.",vocab:"repro, symptom, root cause, hypothesis, regression, intermittent, stack trace, narrow it down, rule out.",func:"Describing symptoms precisely; hypothesising (\u201Cmy guess is\u2026\u201D); narrowing (\u201Clet's rule out\u2026\u201D); confirming a fix.",materials:"Recorded debugging / pairing sessions; talks on debugging methodology.",keywords:["debugging session walkthrough programming","debugging methodology talk"],tasks:["Describe a bug clearly to a partner","Pair-debug a described problem out loud","Walk through narrowing a root cause"],output:"Talk a teammate through a bug from symptom to likely root cause.",hw:"Record a 90-second explanation of a bug you recently fixed."},
+    {n:"07",title:"Working With External & Vendor Teams",goal:"Communicate with engine, SDK or platform teams in writing and on calls.",vocab:"integration, SDK, API, documentation, ticket, workaround, known issue, version, deprecation, support thread.",func:"Reporting an issue clearly; requesting help (\u201Cwe're blocked on\u2026\u201D); confirming understanding on a call; chasing politely.",materials:"Public SDK / platform documentation and changelogs; vendor support threads.",keywords:["game engine SDK integration documentation","platform API release notes"],tasks:["Report an integration issue to a 'vendor'","Ask for a workaround on a call","Summarise a support thread"],output:"Run a short call with an external team: state the issue, the impact, and what you need.",hw:"Draft a clear issue report to an external team."},
+    {n:"08",title:"Daily Standups & Status Updates",goal:"Give concise updates and flag technical risk early.",vocab:"in progress, blocked, on track, slipping, dependency, ready for review, parked, heads-up.",func:"Updating (\u201Cyesterday I\u2026 today I'll\u2026 blocked on\u2026\u201D); flagging risk (\u201Cheads up, this might slip\u201D); asking for help.",materials:"Agile / standup guides adapted to engineering; studio production blog posts.",keywords:["engineering standup best practices","agile development team workflow"],tasks:["Run a 1-minute standup","Report a technical blocker","Escalate a risk early"],output:"Simulated standup where each learner reports and one plays tech lead.",hw:"Write your standup update for an imaginary workday."},
+    {n:"09",title:"Explaining Tech to Non-Engineers",goal:"Make a technical point clear to producers, designers or stakeholders.",vocab:"in plain terms, the impact is, the catch is, roughly, ballpark, risk, effort, \u201Cunder the hood\u201D.",func:"Simplifying (\u201Cin plain terms\u2026\u201D); analogies; framing impact (\u201Cwhat this means for the schedule is\u2026\u201D); managing expectations.",materials:"Talks aimed at translating tech for mixed audiences; producer/engineer communication articles.",keywords:["explaining technical concepts to non technical","engineer producer communication article"],tasks:["Explain a technical constraint to a 'producer'","Give an effort estimate in plain terms","Translate jargon on the spot"],output:"Explain a technical issue and its schedule impact to a non-technical stakeholder.",hw:"Write a 4-sentence plain-English summary of a technical task."},
+    {n:"10",title:"Technical Presentation & Final Project",goal:"Present a system or solution clearly and field questions; consolidate skills.",vocab:"overview, deep dive, walkthrough, takeaway, demo, limitation, next step, \u201Cany questions?\u201D.",func:"Signposting (\u201Cfirst the overview, then a deep dive\u201D); highlighting (\u201Cthe key idea is\u2026\u201D); closing; handling Q&A.",materials:"Engineering conference talks (GDC / tech talks) as models of structure.",keywords:["GDC engineering talk structure","technical presentation example software"],tasks:["Present a system using a clear structure","Field technical questions","Give a live walkthrough"],output:"Course consolidation + final-project preparation: a structured technical presentation with Q&A.",hw:"Prepare slides / notes for the assessment presentation."}
+  ],
+  assessment:{
+    title:"Mini-project: \u201CThe Technical Walkthrough\u201D",
+    sub:"One realistic task that checks speaking, technical vocabulary and communicative confidence at once.",
+    steps:[
+      {t:"Present",p:"Each learner presents a system or solution they know (3\u20134 min) using a clear structure."},
+      {t:"Review exchange",p:"They give and receive a short code/design review, agreeing and pushing back diplomatically."},
+      {t:"Translate",p:"They explain one technical point to a 'non-engineer' in plain English."}
+    ],
+    grade:"clarity \u00b7 vocabulary accuracy \u00b7 diplomatic review language \u00b7 fluency \u00b7 handling questions + short written component: an issue report and a design rationale."
+  }
+},
+
+/* =========================================================
+   ROLE BLOCK 2 - QA TESTERS
+   ========================================================= */
+{
+  id:"qa",
+  group:"role",
+  tag:"ROLE",
+  title:"English for QA Testers",
+  subtitle:"Bug reports, triage and clean collaboration with developers",
+  level:"B1+",
+  audience:"QA / Test Engineers",
+  blurb:"Gives QA professionals the English to describe bugs precisely, write and discuss reports, justify severity and priority, and collaborate cleanly with developers, including the tricky conversations around disputed or 'can't reproduce' bugs. Built around the real artifacts and meetings of QA work.",
+  outcomes:[
+    "Describe a bug out loud clearly enough that someone else could reproduce it.",
+    "Write and discuss a structured bug report: repro steps, expected vs. actual, environment.",
+    "Justify severity and priority and defend a call under questioning.",
+    "Run and contribute to bug triage in English.",
+    "Handle disputed bugs and 'works on my machine' diplomatically.",
+    "Communicate test coverage, risk and release readiness to the team.",
+    "Give clear status updates and flag quality risk early."
+  ],
+  vocabSets:[
+    {h:"Bug anatomy", tag:"REPORT", chips:["repro steps","expected vs actual","environment","build","frequency","attachment","stack trace","precondition","workaround"]},
+    {h:"Severity & priority", tag:"TRIAGE", chips:["blocker","critical","major","minor","trivial","severity","priority","P0/P1","won't fix","by design"]},
+    {h:"Test types", tag:"TESTING", chips:["regression","smoke test","edge case","flaky","reproducible","intermittent","coverage","test pass","exploratory"]},
+    {h:"Functional phrases", tag:"PHRASES", chips:["steps to reproduce are…","I can confirm…","I can't repro…","this is a blocker because…","just to confirm the expected behaviour…"]}
+  ],
+  modules:[
+    {n:"01",title:"Your Role & the QA Process",goal:"Explain your role and how QA fits the production pipeline.",vocab:"QA, test pass, build, release, milestone, certification, manual vs. automated, regression suite.",func:"Describing process (\u201Cfirst we\u2026 then\u2026\u201D); locating QA in the pipeline; explaining what you check and when.",materials:"QA / testing process articles adapted to gamedev; studio blog posts on test workflow.",keywords:["game QA testing process explained","game testing workflow blog"],tasks:["Pair interview about each other's QA role","Describe a typical test pass","Explain where QA sits in the pipeline"],output:"2-minute spoken intro: your QA role and how a build moves through testing.",hw:"Record a 60-second description of your test workflow."},
+    {n:"02",title:"Describing a Bug Out Loud",goal:"Describe a bug precisely and unambiguously in speech.",vocab:"symptom, trigger, frequency, consistent, intermittent, under these conditions, only when, as soon as.",func:"Precise description (\u201Cit happens when\u2026 but only if\u2026\u201D); sequencing steps; distinguishing always vs. sometimes.",materials:"Public bug trackers and issue threads; QA community discussions.",keywords:["good bug report examples","bug tracker issue thread public"],tasks:["Describe a bug from a short clip or scenario","Have a partner try to reproduce from your words","Refine an ambiguous description"],output:"Describe a bug clearly enough that a partner can reproduce it without seeing it.",hw:"Write a spoken-style description of one bug you've seen."},
+    {n:"03",title:"Writing the Bug Report",goal:"Structure a clear written bug report and talk through it.",vocab:"title, summary, repro steps, expected, actual, environment, build number, attachments, precondition.",func:"Structuring (\u201Cexpected\u2026 actual\u2026\u201D); writing concise titles; specifying environment; summarising impact.",materials:"Bug-report templates and guides; real public issue reports.",keywords:["how to write a bug report guide","bug report template example"],tasks:["Turn a messy description into a structured report","Write a precise one-line bug title","Specify the environment fully"],output:"Write a complete bug report and present it out loud to the team.",hw:"Write two full bug reports from given scenarios."},
+    {n:"04",title:"Severity vs. Priority",goal:"Assign and justify severity and priority, and defend the call.",vocab:"blocker, critical, major, minor, trivial, P0\u2013P3, frequency, user impact, edge case, ship-stopper.",func:"Justifying (\u201Cthis is a blocker because\u2026\u201D); distinguishing severity from priority; weighing impact vs. frequency.",materials:"Articles on severity vs. priority; triage guidelines.",keywords:["severity vs priority bug explained","bug triage guidelines"],tasks:["Rank a bug list by severity and priority","Justify a contested severity","Distinguish severity from priority on examples"],output:"Present three bugs with severity/priority calls and defend them.",hw:"Classify a list of bugs and write a one-line justification for each."},
+    {n:"05",title:"Bug Triage Meetings",goal:"Contribute to and help run a triage meeting in English.",vocab:"triage, backlog, won't fix, by design, duplicate, needs info, defer, agree, sign off.",func:"Proposing a call (\u201CI'd say this is\u2026\u201D); agreeing/disagreeing; resolving duplicates; deferring with reasons.",materials:"Articles describing triage process; agile/QA meeting guides.",keywords:["bug triage meeting process","QA triage how it works"],tasks:["Run a short triage on a sample backlog","Argue to defer or fix a bug","Resolve a duplicate vs. distinct dispute"],output:"Facilitate a mini triage meeting: process 4 bugs to agreed outcomes.",hw:"Write triage decisions and reasons for a sample backlog."},
+    {n:"06",title:"The Disputed Bug",goal:"Handle 'can't reproduce' and disagreement with developers diplomatically.",vocab:"can't repro, works on my machine, flaky, intermittent, additional info, re-test, confirm, reopen.",func:"Standing your ground politely (\u201CI can consistently repro on\u2026\u201D); providing more info; reopening tactfully; staying neutral.",materials:"Community threads on QA\u2013dev friction; articles on healthy QA\u2013dev relationships.",keywords:["QA developer disagreement bug","cannot reproduce bug discussion"],tasks:["Role-play a 'can't repro' dispute","Provide extra repro info to convince a dev","Reopen a closed bug diplomatically"],output:"Role-play a full disputed-bug exchange (QA + developer), then swap roles.",hw:"Record yourself responding to 3 'works on my machine' situations."},
+    {n:"07",title:"Coverage, Risk & Release Readiness",goal:"Communicate what's tested, what's risky, and whether it's ready to ship.",vocab:"coverage, gap, risk area, regression risk, go/no-go, release candidate, known issues, sign-off.",func:"Reporting coverage (\u201Cwe've covered\u2026 but not\u2026\u201D); flagging risk; giving a go/no-go recommendation.",materials:"Release-readiness and go/no-go articles; QA reporting guides.",keywords:["release readiness QA report","go no go decision testing"],tasks:["Report test coverage and gaps","Give a go/no-go recommendation","Flag a risk area to the team"],output:"Present a short release-readiness update with a clear recommendation.",hw:"Write a release-readiness summary for a sample build."},
+    {n:"08",title:"Daily Standups & Status Updates",goal:"Give concise QA updates and flag quality risk early.",vocab:"in progress, blocked, test pass, regression found, on track, slipping, needs build, parked.",func:"Updating (\u201Ctested\u2026 found\u2026 blocked on\u2026\u201D); flagging quality risk; requesting a build or info.",materials:"Standup guides adapted to QA; production process posts.",keywords:["QA standup update example","agile testing team workflow"],tasks:["Run a 1-minute QA standup","Report a regression found","Flag a quality risk"],output:"Simulated standup where each learner reports QA status and one plays lead.",hw:"Write your QA standup update for an imaginary day."},
+    {n:"09",title:"Working Cross-Functionally",goal:"Communicate with devs, designers and producers about quality.",vocab:"stakeholder, reproducible, expected behaviour, design intent, acceptance criteria, sign-off, scope.",func:"Confirming intent (\u201Cis this expected, or a bug?\u201D); aligning on acceptance criteria; raising quality concerns.",materials:"Articles on cross-discipline QA collaboration; postmortems mentioning QA.",keywords:["QA cross functional collaboration","acceptance criteria testing article"],tasks:["Clarify whether something is a bug or design","Align on acceptance criteria","Raise a quality concern in a mixed meeting"],output:"Run a short cross-functional chat to resolve a 'bug vs. by design' question.",hw:"Write a message clarifying expected behaviour with a designer."},
+    {n:"10",title:"QA Presentation & Final Project",goal:"Present a bug or quality report clearly and field questions; consolidate.",vocab:"summary, root area, recommendation, severity breakdown, trend, takeaway, next step.",func:"Signposting; summarising findings; recommending; handling Q&A confidently.",materials:"Examples of QA reports and summaries; testing talks.",keywords:["QA report presentation example","software testing talk"],tasks:["Present a bug end to end","Summarise a test pass to the team","Field questions on a quality call"],output:"Course consolidation + final-project prep: present a bug and a mini quality report with Q&A.",hw:"Prepare the assessment presentation."}
+  ],
+  assessment:{
+    title:"Mini-project: \u201CThe Triage\u201D",
+    sub:"A realistic task checking precise description, professional vocabulary and diplomatic collaboration.",
+    steps:[
+      {t:"Report",p:"Each learner presents a bug end to end: repro steps, expected vs. actual, environment, impact."},
+      {t:"Defend",p:"They justify a severity/priority call and handle a disputed-bug challenge."},
+      {t:"Triage",p:"As a group, they triage a short backlog to agreed outcomes."}
+    ],
+    grade:"clarity \u00b7 vocabulary accuracy \u00b7 diplomatic dispute handling \u00b7 fluency \u00b7 reasoning + short written component: a full bug report and a release-readiness note."
+  }
+},
+
+/* =========================================================
+   ROLE BLOCK 3 - GAME ARTISTS  (mirrors the example)
+   ========================================================= */
+{
+  id:"artists",
+  group:"role",
+  tag:"ROLE",
+  title:"English for Game Artists (2D / 3D)",
+  subtitle:"Communicating your craft: pipeline, reviews and presentation",
+  level:"B1+",
+  audience:"2D / 3D Artists",
+  blurb:"A speaking-first course for the people who build the look of the game. Learners practise the real conversations of art production: dailies, art reviews, handoffs to engineering, style discussions with art directors, and presenting work with confidence.",
+  outcomes:[
+    "Describe their pipeline clearly: modeling, sculpting, texturing, rigging, lighting, or 2D concept-to-final.",
+    "Give and receive critique in art reviews using diplomatic, specific language.",
+    "Explain constraints (poly budgets, texture resolution, style guides) to cross-functional partners.",
+    "Present a piece or portfolio in a structured, confident way and field questions.",
+    "Discuss visual style, references and art direction with precision.",
+    "Write concise feedback, asset documentation and handoff notes.",
+    "Negotiate scope, deadlines and revisions with leads and producers."
+  ],
+  vocabSets:[
+    {h:"Pipeline & production", tag:"WORKFLOW", chips:["asset","pipeline","handoff","milestone","sprint","WIP","sign-off","iteration","pass","blocker"]},
+    {h:"3D craft", tag:"TECH", chips:["topology","edge flow","retopo","UVs","baking","normal map","LODs","tri budget","rig","subsurf"]},
+    {h:"2D craft", tag:"PAINT", chips:["thumbnails","value study","palette","composition","line art","flats","rendering","focal point","silhouette"]},
+    {h:"Style & direction", tag:"VISION", chips:["stylized","painterly","realistic","PBR","cel-shaded","mood","readability","art direction"]},
+    {h:"Feedback collocations", tag:"REVIEW", chips:["push on","another pass","reads flat","good catch","one note","nice touch"]},
+    {h:"Functional phrases", tag:"PHRASES", chips:["have you considered…","the main thing is…","I hear you, but…","just to confirm…","this might slip"]}
+  ],
+  modules:[
+    {n:"01",title:"Talking About Your Pipeline & Role",goal:"Introduce yourself, your discipline, and how your work fits the production pipeline.",vocab:"pipeline, asset, sprint, milestone, hard-surface vs. organic modeling, concept art, production art; DCC tools (Maya, Blender, ZBrush, Substance, Photoshop, Procreate).",func:"\u201CI'm responsible for\u2026\u201D, \u201CMy part of the pipeline is\u2026\u201D, \u201CIt gets handed off to\u2026\u201D, sequencing (first / then / once that's approved).",materials:"ArtStation \u201CLearning\u201D articles and artist breakdowns; 80.lv workflow interviews.",keywords:["3D character artist pipeline breakdown 80.lv","2D concept artist workflow ArtStation"],tasks:["Pair interview about each other's role","Describe your typical day","Explain where you sit in the pipeline"],output:"2-minute spoken intro: \u201CMy role and how my work moves through production.\u201D",hw:"Record a 60-second audio describing one asset you made start to finish."},
+    {n:"02",title:"Describing Visual Style & References",goal:"Describe and compare art styles; talk about references and mood.",vocab:"stylized, realistic, painterly, cel-shaded, low-poly, PBR, silhouette, palette, value, composition, mood board, art direction.",func:"Comparing (more saturated than\u2026, less stylized than\u2026); describing impressions (it reads as\u2026, it feels\u2026, the vibe is\u2026).",materials:"Studio art-direction breakdowns (ArtStation features); GDC art-talk summaries; game trailers analysed for style.",keywords:["art direction breakdown game ArtStation","GDC stylized rendering talk"],tasks:["Describe a mood board to a partner who can't see it","Compare two games' art styles","Pitch a style direction"],output:"Present a reference board and argue for a visual direction.",hw:"Write 5 sentences describing the style of a game you admire."},
+    {n:"03",title:"Art Reviews: Giving Feedback",goal:"Give specific, constructive critique on a piece of art.",vocab:"focal point, readability, proportions, anatomy, edge flow, topology, color balance; \u201Cit's reading flat\u201D, \u201Cthe silhouette isn't clear\u201D.",func:"Softening (\u201Cone thing I'd push on\u2026\u201D, \u201Chave you considered\u2026\u201D); prioritising (\u201Cthe main thing is\u2026\u201D); praising specifically.",materials:"Recorded art-critique sessions from studios and schools; ArtStation comment threads.",keywords:["3D art critique session","character art feedback breakdown"],tasks:["Critique a sample asset using a feedback frame","Rephrase harsh feedback diplomatically"],output:"Run a mini art review on a peer's image, giving 3 prioritised notes.",hw:"Write 3 pieces of written feedback on an ArtStation piece."},
+    {n:"04",title:"Art Reviews: Receiving & Responding",goal:"Receive critique, ask clarifying questions, agree or disagree diplomatically.",vocab:"revision, iteration, \u201Canother pass\u201D, note, blocker, WIP, deadline, scope.",func:"Clarifying (\u201Cjust to make sure I understand\u2026\u201D); agreeing (\u201Cgood catch, I'll fix that\u201D); pushing back politely (\u201CI hear you, but the reference shows\u2026\u201D).",materials:"Devlog videos and postmortems discussing iteration; interviews where artists discuss working with art directors.",keywords:["artist devlog feedback iteration","working with art director interview"],tasks:["Role-play: artist receives tough notes","Defend a choice respectfully","Negotiate what to fix now vs. later"],output:"Role-play a full feedback exchange (artist + reviewer), then swap roles.",hw:"Record yourself responding to 3 difficult critique scenarios."},
+    {n:"05",title:"Technical Constraints & Talking to Engineering",goal:"Explain and discuss technical limits with non-artists.",vocab:"poly count / tri budget, draw calls, texture resolution, LODs, normal map, baking, optimization, performance, memory budget, engine constraints.",func:"Explaining cause/effect (\u201Cif we increase X, then Y\u2026\u201D); proposing trade-offs (\u201Cwe could\u2026 but that would mean\u2026\u201D).",materials:"Unity and Unreal learning articles on art optimization; tech-art talk summaries.",keywords:["Unreal Engine art optimization beginner","Unity texture budget guide"],tasks:["Explain why an asset is over budget","Propose an optimization","Discuss a trade-off with a 'producer'"],output:"Explain a technical constraint and your proposed solution to a non-technical stakeholder.",hw:"Write a short note explaining one optimization in plain English."},
+    {n:"06",title:"Daily Standups & Status Updates",goal:"Give clear, concise status updates and flag blockers.",vocab:"in progress, blocked, on track, slipping, dependency, handoff, ready for review, parked.",func:"Updating (\u201Cyesterday I\u2026 today I'll\u2026 I'm blocked on\u2026\u201D); flagging risk (\u201Cheads up, this might slip\u201D).",materials:"Agile / standup guides adapted to gamedev; studio blog posts on production process.",keywords:["game studio production standup","agile gamedev workflow blog"],tasks:["Run a 1-minute standup","Report a blocker","Ask for help"],output:"Simulated team standup where each learner reports and one acts as producer.",hw:"Write your standup update for an imaginary workday."},
+    {n:"07",title:"Presenting Your Work",goal:"Present a finished piece or feature in a structured, engaging way.",vocab:"breakdown, hero asset, wireframe, beauty shot, turntable, render; \u201Cwhat I'm most proud of\u2026\u201D.",func:"Signposting (\u201Cfirst I'll show\u2026 then\u2026\u201D); highlighting (\u201Cthe key challenge here was\u2026\u201D); closing (\u201Cso to wrap up\u2026\u201D).",materials:"ArtStation project breakdowns; \u201Cmaking of\u201D articles; GDC art talks.",keywords:["making of 3D environment breakdown","GDC art talk presentation"],tasks:["Present one asset using a breakdown structure","Field questions"],output:"3\u20134 minute presentation of a personal piece with Q&A.",hw:"Prepare slides / notes for the assessment presentation."},
+    {n:"08",title:"Cross-Functional Collaboration",goal:"Communicate with designers, producers and engineers about shared work.",vocab:"stakeholder, scope, requirements, spec, alignment, sign-off, dependency, \u201Clooped in\u201D.",func:"Aligning (\u201Care we on the same page about\u2026\u201D); confirming (\u201Cso just to confirm, you need\u2026\u201D); raising concerns.",materials:"Industry articles on cross-discipline collaboration; postmortems.",keywords:["game development cross-discipline collaboration","postmortem art design communication"],tasks:["Cross-functional mini-meeting role-play","Resolve a misaligned requirement"],output:"Run a kickoff meeting for a fictional asset involving 3 roles.",hw:"Write a short follow-up email summarising meeting decisions."},
+    {n:"09",title:"Scope, Deadlines & Negotiation",goal:"Negotiate workload, push back on unrealistic scope, manage expectations.",vocab:"crunch, scope creep, realistic timeline, priority, must-have vs. nice-to-have, capacity, bandwidth.",func:"Negotiating (\u201CI can do X by then, but Y will need more time\u201D); proposing alternatives; setting boundaries diplomatically.",materials:"Industry articles on crunch, scope and production realities.",keywords:["scope creep game development article","avoiding crunch production"],tasks:["Negotiate a deadline with a producer","Cut scope collaboratively"],output:"Role-play negotiating a contested deadline to a workable agreement.",hw:"Draft a message proposing a revised timeline."},
+    {n:"10",title:"Community, Players & Final Project Prep",goal:"Discuss player and community reaction to art; consolidate course skills.",vocab:"reception, feedback, polarising, \u201Cfans are divided\u201D, art update, patch notes, redesign backlash.",func:"Reporting reactions (\u201Cplayers are saying\u2026\u201D); evaluating (\u201Con balance\u2026\u201D); responding professionally.",materials:"Steam reviews, patch notes, community update posts, discussion threads about art changes.",keywords:["game art redesign player reaction","Steam patch notes visual update"],tasks:["Discuss a real art controversy","Draft a community response"],output:"Course consolidation + final-project preparation.",hw:"Finalise the assessment presentation."}
+  ],
+  assessment:{
+    title:"Mini-project: \u201CThe Art Review\u201D",
+    sub:"A single realistic task that checks speaking ability, professional vocabulary and communicative confidence at once.",
+    steps:[
+      {t:"Present",p:"Each learner presents a piece of their own work (3\u20134 min) using a structured breakdown."},
+      {t:"Receive & respond",p:"They handle live feedback and questions: clarifying, agreeing, pushing back diplomatically."},
+      {t:"Give feedback",p:"They deliver structured, prioritised critique on another learner's piece."}
+    ],
+    grade:"clarity \u00b7 vocabulary accuracy \u00b7 diplomatic feedback language \u00b7 fluency \u00b7 handling questions + short written component: asset documentation & a follow-up note."
+  }
+},
+
+/* =========================================================
+   ROLE BLOCK 4 - GAME DESIGNERS
+   ========================================================= */
+{
+  id:"designers",
+  group:"role",
+  tag:"ROLE",
+  title:"English for Game Designers",
+  subtitle:"Pitching mechanics, defending balance and discussing design",
+  level:"B1+",
+  audience:"Game / Systems / Level Designers",
+  blurb:"Helps designers articulate ideas, pitch mechanics, defend balance and pacing decisions, write and discuss design documents, and respond to playtest data: the everyday language of turning a concept into a shippable system that the rest of the team understands.",
+  outcomes:[
+    "Pitch a mechanic or feature clearly and persuasively.",
+    "Defend balance, pacing and design decisions under questioning.",
+    "Discuss and write design documentation (GDD-style) clearly.",
+    "Interpret and communicate playtest feedback and data.",
+    "Talk about player experience (onboarding, retention, friction) precisely.",
+    "Collaborate with art, engineering and production on shared features.",
+    "Negotiate scope and priorities for a feature."
+  ],
+  vocabSets:[
+    {h:"Systems & mechanics", tag:"DESIGN", chips:["core loop","mechanic","system","rule set","progression","economy","reward","feedback loop","emergent","sandbox"]},
+    {h:"Player experience", tag:"PLAYER", chips:["onboarding","retention","friction","pacing","difficulty curve","engagement","flow","churn","stickiness"]},
+    {h:"Balance & tuning", tag:"BALANCE", chips:["balance","tuning","nerf","buff","trade-off","power creep","meta","edge case","exploit"]},
+    {h:"Functional phrases", tag:"PHRASES", chips:["the core idea is…","the reason it's balanced this way…","on one hand… on the other…","what players will feel is…","based on the playtest…"]}
+  ],
+  modules:[
+    {n:"01",title:"Your Design Role & Philosophy",goal:"Introduce your role and how you think about design.",vocab:"systems designer, level designer, narrative designer, core loop, vision, pillar, intent.",func:"Describing approach (\u201CI tend to start from\u2026\u201D); stating design intent; locating your work in the team.",materials:"Designer interviews and talks on design philosophy; studio design blogs.",keywords:["game designer interview philosophy","game design pillars explained"],tasks:["Pair interview about each other's design role","Describe your design process","State a design value you hold"],output:"2-minute spoken intro: your design role and how you approach problems.",hw:"Record a 60-second description of a design you're proud of."},
+    {n:"02",title:"Pitching a Mechanic",goal:"Pitch a mechanic clearly and persuasively in a short window.",vocab:"hook, core idea, fantasy, payoff, loop, novelty, comparable, elevator pitch.",func:"Opening strong (\u201Cthe core idea is\u2026\u201D); framing the fantasy; using comparables (\u201Cthink X meets Y\u201D); closing with a payoff.",materials:"Recorded design pitches and GDC design talks; pitch-structure articles.",keywords:["game mechanic pitch GDC","game design pitch structure"],tasks:["Pitch a mechanic in 2 minutes","Use a comparable to land an idea","Tighten a rambling pitch"],output:"Deliver a 2-minute mechanic pitch with a clear hook and payoff.",hw:"Write a one-paragraph pitch for a mechanic."},
+    {n:"03",title:"Defending Balance Decisions",goal:"Explain and defend balance and tuning under questioning.",vocab:"balance, tuning, nerf, buff, power creep, meta, trade-off, intended, edge case.",func:"Justifying (\u201Cwe tuned it this way because\u2026\u201D); conceding (\u201Cfair, we could adjust\u2026\u201D); reasoning about consequences.",materials:"Patch-note rationales and balance blogs; designer talks on balancing.",keywords:["game balance design talk","balance patch rationale blog"],tasks:["Defend a balance choice under pushback","Explain a nerf/buff and its reasoning","Weigh two tuning options"],output:"Defend a balance decision to a sceptical 'lead', handling challenges.",hw:"Write a short rationale for a balance change."},
+    {n:"04",title:"Talking About Player Experience",goal:"Discuss onboarding, pacing, friction and feel precisely.",vocab:"onboarding, friction, pacing, difficulty curve, flow, feel, juice, retention, drop-off.",func:"Describing feel (\u201Cwhat players will feel is\u2026\u201D); diagnosing friction; proposing experience fixes.",materials:"UX / player-experience talks and articles; onboarding teardowns.",keywords:["game UX player experience talk","game onboarding teardown"],tasks:["Diagnose friction in a described flow","Propose an onboarding improvement","Describe the intended 'feel' of a moment"],output:"Walk through a player's first-session experience and propose two improvements.",hw:"Write 5 sentences analysing onboarding in a game you know."},
+    {n:"05",title:"Design Documentation",goal:"Discuss and write clear design documentation.",vocab:"GDD, spec, requirement, edge case, scope, acceptance criteria, open question, assumption.",func:"Structuring a doc; flagging open questions; writing testable requirements; summarising for readers.",materials:"Public design-doc templates and examples; articles on writing GDDs.",keywords:["game design document example","how to write a GDD"],tasks:["Outline a one-page feature spec","Turn a vague idea into requirements","Flag the open questions in a design"],output:"Present a one-page feature spec and walk the team through it.",hw:"Draft a one-page spec for a small feature."},
+    {n:"06",title:"Working With Playtest Data",goal:"Interpret playtest feedback and data and communicate it.",vocab:"playtest, qualitative, quantitative, signal vs. noise, drop-off, sentiment, hypothesis, iterate.",func:"Reporting findings (\u201Cthe data suggests\u2026\u201D); separating signal from noise; proposing iterations from evidence.",materials:"Talks on playtesting and data-informed design; playtest write-ups.",keywords:["playtesting game design talk","data informed game design"],tasks:["Summarise a playtest result","Propose changes from feedback","Distinguish signal from noise"],output:"Present a playtest finding and a proposed iteration, with reasoning.",hw:"Write a short playtest summary with one recommendation."},
+    {n:"07",title:"Daily Standups & Status Updates",goal:"Give concise design updates and flag risk.",vocab:"in progress, blocked, prototyping, iterating, on track, slipping, needs review, parked.",func:"Updating; flagging design risk; requesting feedback or a build.",materials:"Standup guides adapted to design; production posts.",keywords:["design team standup","agile game development workflow"],tasks:["Run a 1-minute design standup","Report a design blocker","Request a playtest"],output:"Simulated standup where each learner reports design progress.",hw:"Write your design standup update for an imaginary day."},
+    {n:"08",title:"Cross-Functional Collaboration",goal:"Work with art, engineering and production on a feature.",vocab:"feasibility, scope, dependency, spec, alignment, sign-off, hand-off, constraint.",func:"Aligning on feasibility (\u201Cis this doable in the time?\u201D); negotiating scope; confirming shared understanding.",materials:"Cross-discipline collaboration articles; feature-kickoff write-ups.",keywords:["game feature kickoff collaboration","design engineering collaboration article"],tasks:["Run a feature kickoff with 3 roles","Negotiate feasibility with 'engineering'","Resolve a scope disagreement"],output:"Run a feature kickoff: align art, engineering and design on scope and ownership.",hw:"Write a follow-up summarising kickoff decisions."},
+    {n:"09",title:"Scope & Prioritisation",goal:"Negotiate feature scope and priorities; push back diplomatically.",vocab:"must-have vs. nice-to-have, MVP, cut line, priority, scope creep, trade-off, phase.",func:"Prioritising (\u201Cthe must-have is\u2026\u201D); proposing an MVP; cutting scope collaboratively; setting boundaries.",materials:"Articles on feature prioritisation and MVPs; production-reality posts.",keywords:["feature prioritisation game development","MVP game design article"],tasks:["Define an MVP for a feature","Negotiate a cut line","Push back on scope creep"],output:"Negotiate a feature's scope to an agreed MVP and phased plan.",hw:"Write an MVP definition for a feature."},
+    {n:"10",title:"Design Presentation & Final Project",goal:"Present a design clearly and field questions; consolidate.",vocab:"vision, rationale, walkthrough, risk, open question, next step, takeaway.",func:"Signposting; framing rationale; handling tough questions; closing with next steps.",materials:"GDC design talks as structure models; design presentation examples.",keywords:["GDC design talk structure","game design presentation example"],tasks:["Present a feature design end to end","Field design questions","Defend the design under scrutiny"],output:"Course consolidation + final-project prep: a structured design presentation with Q&A.",hw:"Prepare the assessment presentation."}
+  ],
+  assessment:{
+    title:"Mini-project: \u201CThe Feature Pitch\u201D",
+    sub:"A realistic task checking persuasive speaking, design vocabulary and the ability to defend decisions.",
+    steps:[
+      {t:"Pitch",p:"Each learner pitches a mechanic or feature (3\u20134 min) with a clear hook, rationale and payoff."},
+      {t:"Defend",p:"They handle balance and feasibility questions, conceding and holding ground appropriately."},
+      {t:"Iterate",p:"Given mock playtest feedback, they propose and justify an iteration."}
+    ],
+    grade:"clarity \u00b7 persuasiveness \u00b7 vocabulary accuracy \u00b7 defending decisions \u00b7 fluency + short written component: a one-page spec and a balance rationale."
+  }
+},
+
+/* =========================================================
+   ROLE BLOCK 5 - PRODUCERS & PMs
+   ========================================================= */
+{
+  id:"producers",
+  group:"role",
+  tag:"ROLE",
+  title:"English for Producers & PMs",
+  subtitle:"Status, risk, stakeholders and keeping teams aligned",
+  level:"B1+",
+  audience:"Producers / Project & Program Managers",
+  blurb:"Builds the English producers and PMs need to report status, manage risk and dependencies, run meetings, keep stakeholders aligned, and have the harder conversations (delays, scope cuts, escalations) with diplomacy and clarity across a multicultural, distributed team.",
+  outcomes:[
+    "Report status clearly to teams and leadership, including bad news.",
+    "Identify, explain and escalate risks and dependencies.",
+    "Run effective meetings (kickoffs, syncs, retros) in English.",
+    "Keep stakeholders aligned and manage expectations.",
+    "Negotiate scope, timelines and priorities diplomatically.",
+    "Facilitate decisions and capture clear action items.",
+    "Handle conflict and difficult conversations professionally."
+  ],
+  vocabSets:[
+    {h:"Production tracking", tag:"STATUS", chips:["milestone","roadmap","on track","slipping","at risk","dependency","blocker","capacity","velocity","burndown"]},
+    {h:"Risk & change", tag:"RISK", chips:["risk","mitigation","contingency","escalate","scope creep","trade-off","critical path","buffer","re-plan"]},
+    {h:"Meetings", tag:"MEETINGS", chips:["agenda","action item","owner","follow-up","kickoff","retro","sync","sign-off","decision log"]},
+    {h:"Functional phrases", tag:"PHRASES", chips:["we're on track for…, but…","heads up, this might slip","the risk here is…","to keep us on schedule…","let's take that offline"]}
+  ],
+  modules:[
+    {n:"01",title:"Your Role & How You Work",goal:"Introduce your producing role and ways of working.",vocab:"producer, PM, scrum, kanban, milestone, stakeholder, cadence, ritual.",func:"Describing role and process; explaining your team's cadence; stating how you track work.",materials:"Producer interviews and talks; studio production-process posts.",keywords:["game producer role interview","game production process blog"],tasks:["Pair interview about each other's role","Describe your team's cadence","Explain how you track progress"],output:"2-minute spoken intro: your producing role and how your team works.",hw:"Record a 60-second description of your production process."},
+    {n:"02",title:"Status Reporting",goal:"Give clear status updates to teams and leadership.",vocab:"on track, at risk, slipping, blocked, milestone, % complete, forecast, headline.",func:"Leading with the headline; using RAG status (red/amber/green); summarising without burying the point.",materials:"Status-report templates and examples; project-reporting guides.",keywords:["project status report example","RAG status reporting guide"],tasks:["Give a 1-minute status headline","Turn detail into a clear summary","Report to 'leadership' vs. to the team"],output:"Deliver a concise status update with a clear headline and the key risks.",hw:"Write a status update for a sample project week."},
+    {n:"03",title:"Delivering Bad News",goal:"Communicate delays and problems early, clearly and professionally.",vocab:"slip, delay, root cause, impact, recovery plan, mitigation, transparency, no surprises.",func:"Front-loading the news; explaining impact without blame; presenting a plan (\u201Chere's how we recover\u201D).",materials:"Articles on delivering bad news at work; postmortems on delays.",keywords:["delivering bad news at work","project delay communication"],tasks:["Announce a slip with a recovery plan","Explain impact without blaming","Brief leadership on a problem"],output:"Brief a 'stakeholder' on a delay: the news, the impact, and the recovery plan.",hw:"Draft a message announcing a delay and a plan."},
+    {n:"04",title:"Risk & Dependency Management",goal:"Identify, explain and escalate risks and dependencies.",vocab:"risk, likelihood, impact, mitigation, contingency, dependency, critical path, escalate, owner.",func:"Framing risk (\u201Cthe risk is\u2026 the impact would be\u2026\u201D); proposing mitigation; escalating with a clear ask.",materials:"Risk-management guides; articles on dependency tracking.",keywords:["project risk management explained","managing dependencies project"],tasks:["Describe a risk and its mitigation","Escalate a risk with a clear ask","Map a dependency and its impact"],output:"Present the top risks for a project with mitigations and one escalation.",hw:"Write a short risk register entry with mitigation."},
+    {n:"05",title:"Running Meetings",goal:"Run kickoffs, syncs and retros effectively.",vocab:"agenda, timebox, action item, owner, parking lot, decision, follow-up, recap.",func:"Opening with an agenda; timeboxing; redirecting (\u201Clet's take that offline\u201D); closing with actions and owners.",materials:"Meeting-facilitation guides; retro and kickoff formats.",keywords:["how to run effective meetings","retrospective facilitation guide"],tasks:["Facilitate a short sync with an agenda","Redirect a tangent politely","Close a meeting with clear actions"],output:"Facilitate a simulated meeting: keep time, manage tangents, capture actions and owners.",hw:"Write an agenda and a post-meeting recap."},
+    {n:"06",title:"Stakeholder Management",goal:"Keep stakeholders aligned and manage expectations.",vocab:"stakeholder, alignment, expectation, buy-in, update cadence, escalation path, single source of truth.",func:"Setting expectations; managing up; tailoring the message to the audience; saying no diplomatically.",materials:"Stakeholder-management articles; communications-cadence guides.",keywords:["stakeholder management communication","managing up at work article"],tasks:["Tailor an update for a senior stakeholder","Set an expectation diplomatically","Say no while keeping goodwill"],output:"Deliver a stakeholder update and handle a pushback on scope or timeline.",hw:"Write an update tailored to a senior stakeholder."},
+    {n:"07",title:"Negotiating Scope & Timelines",goal:"Negotiate scope and timelines to a workable plan.",vocab:"scope, trade-off, must-have vs. nice-to-have, cut line, buffer, re-plan, capacity, phase.",func:"Negotiating (\u201Cwe can hit the date if we cut\u2026\u201D); proposing trade-offs; protecting the team's capacity.",materials:"Articles on scope negotiation and trade-offs; production-reality posts.",keywords:["scope negotiation project management","managing scope timeline article"],tasks:["Negotiate a contested deadline","Propose a scope trade-off","Protect team capacity diplomatically"],output:"Negotiate a scope-vs-timeline conflict to an agreed, realistic plan.",hw:"Draft a proposal for a revised scope or timeline."},
+    {n:"08",title:"Daily Standups & Team Communication",goal:"Run and contribute to standups and keep the team in sync.",vocab:"in progress, blocked, on track, dependency, follow-up, unblock, heads-up, parked.",func:"Facilitating a standup; surfacing blockers; following up on actions; keeping it concise.",materials:"Standup facilitation guides; team-communication articles.",keywords:["facilitating standup meeting","team communication remote teams"],tasks:["Facilitate a standup","Surface and assign a blocker","Follow up on an open action"],output:"Facilitate a simulated standup, surfacing blockers and assigning follow-ups.",hw:"Write a standup recap with follow-ups."},
+    {n:"09",title:"Conflict & Difficult Conversations",goal:"Handle conflict and difficult conversations professionally.",vocab:"misalignment, friction, perspective, common ground, de-escalate, accountability, feedback.",func:"De-escalating; acknowledging the other view; finding common ground; giving direct feedback kindly.",materials:"Articles on workplace conflict and difficult conversations.",keywords:["difficult conversations at work","resolving team conflict article"],tasks:["De-escalate a tense disagreement","Give difficult feedback kindly","Find common ground between two teams"],output:"Role-play a difficult conversation to a constructive resolution.",hw:"Record yourself handling 2 difficult-conversation scenarios."},
+    {n:"10",title:"Project Presentation & Final Project",goal:"Present a project update or plan clearly and field questions; consolidate.",vocab:"overview, status, risks, asks, timeline, decision needed, next step, takeaway.",func:"Structuring an update; framing asks; handling leadership questions; closing with decisions.",materials:"Project-review and steering-meeting examples; presentation guides.",keywords:["project review presentation example","steering committee update format"],tasks:["Present a project update end to end","Frame a decision the team needs","Field leadership questions"],output:"Course consolidation + final-project prep: a structured project update with Q&A.",hw:"Prepare the assessment presentation."}
+  ],
+  assessment:{
+    title:"Mini-project: \u201CThe Project Review\u201D",
+    sub:"A realistic task checking clear reporting, risk communication and meeting facilitation.",
+    steps:[
+      {t:"Report",p:"Each learner delivers a project update with a clear headline, status and top risks."},
+      {t:"Handle",p:"They deliver a piece of bad news and present a recovery plan, fielding questions."},
+      {t:"Facilitate",p:"They run a short segment of a meeting, managing tangents and capturing actions."}
+    ],
+    grade:"clarity \u00b7 vocabulary accuracy \u00b7 handling bad news \u00b7 facilitation \u00b7 fluency + short written component: a status report and a risk-and-recovery note."
+  }
+}
+
+];
+
+/* part 2 - shared (4) + specialist (2). Appended to BLOCKS. */
+
+const BLOCKS_2 = [
+
+/* =========================================================
+   SHARED BLOCK 1 - PRESENTATION & PITCHING
+   ========================================================= */
+{
+  id:"presentation",
+  group:"shared",
+  tag:"SHARED",
+  title:"Presentation & Pitching",
+  subtitle:"Structuring, delivering and defending ideas to any audience",
+  level:"B1+",
+  audience:"All roles",
+  blurb:"A cross-role block on presenting and pitching in a studio setting: structuring a talk, delivering it with confidence, pitching a feature or build to stakeholders, running demo days, and defending an idea in front of leads. Useful for engineers, artists, designers, producers and analysts alike.",
+  outcomes:[
+    "Structure a presentation or pitch with a clear arc and a strong opening.",
+    "Deliver confidently (signposting, pacing, emphasis) to a live audience.",
+    "Pitch a feature, build or idea persuasively to stakeholders.",
+    "Run a demo or demo-day segment.",
+    "Handle a live Q&A, including hostile or unexpected questions.",
+    "Tailor a message to the audience and the time available.",
+    "Defend an idea and concede gracefully where appropriate."
+  ],
+  vocabSets:[
+    {h:"Structure", tag:"ARC", chips:["hook","agenda","signpost","key point","transition","recap","takeaway","call to action","wrap up"]},
+    {h:"Pitching", tag:"PITCH", chips:["pitch","value","problem","solution","comparable","payoff","ask","next steps","elevator pitch"]},
+    {h:"Delivery", tag:"DELIVERY", chips:["pacing","emphasis","pause","eye contact","filler words","confidence","clarity"]},
+    {h:"Functional phrases", tag:"PHRASES", chips:["first I'll… then…","the key thing here is…","to put that in context…","great question, the short answer is…","so to wrap up…"]}
+  ],
+  modules:[
+    {n:"01",title:"What Makes a Talk Land",goal:"Identify what makes presentations work and set personal goals.",vocab:"clarity, structure, signal vs. detail, audience, takeaway, hook.",func:"Evaluating talks; describing strengths/weaknesses; setting goals (\u201CI want to work on\u2026\u201D).",materials:"Well-structured conference talks as models; presentation-skills articles.",keywords:["what makes a good presentation","great conference talk analysis"],tasks:["Analyse a short talk for structure","Identify the takeaway in a talk","Set two personal goals"],output:"Give a 1-minute analysis of a talk: what worked and what didn't.",hw:"Watch one talk and note its structure in 5 sentences."},
+    {n:"02",title:"Structuring Your Message",goal:"Build a clear arc: hook, key points, takeaway.",vocab:"hook, agenda, key point, supporting detail, transition, takeaway, rule of three.",func:"Opening with a hook; signposting; ordering points; landing a takeaway.",materials:"Talk-structure frameworks; example outlines.",keywords:["presentation structure framework","how to structure a talk"],tasks:["Outline a talk from a topic","Write three different hooks","Sequence points for impact"],output:"Present a 2-minute talk with a hook, three points and a clear takeaway.",hw:"Outline a talk you might give at work."},
+    {n:"03",title:"Signposting & Transitions",goal:"Guide the audience with clear language signposts.",vocab:"firstly, moving on, to recap, the key point is, which brings me to, in short.",func:"Signposting sections; transitioning smoothly; flagging the important bit.",materials:"Transcripts of well-signposted talks; signposting phrase banks.",keywords:["signposting language presentations","presentation transitions phrases"],tasks:["Add signposts to a flat script","Transition between three sections live","Flag the key point clearly"],output:"Deliver a short talk using clear signposting throughout.",hw:"Rewrite a paragraph adding signposting language."},
+    {n:"04",title:"Delivery & Confidence",goal:"Deliver with pacing, emphasis and reduced filler.",vocab:"pacing, pause, emphasis, filler words, projection, energy, presence.",func:"Pausing for effect; emphasising; cutting filler; managing nerves.",materials:"Talks noted for delivery; public-speaking delivery guides.",keywords:["confident delivery public speaking","reduce filler words speaking"],tasks:["Deliver a passage with deliberate pauses","Cut filler from a recorded clip","Vary pace for emphasis"],output:"Deliver a 2-minute talk focusing on pacing and emphasis.",hw:"Record yourself and count filler words; redo it."},
+    {n:"05",title:"Pitching an Idea",goal:"Pitch a feature, build or idea persuasively.",vocab:"problem, solution, value, comparable, payoff, ask, traction, why now.",func:"Framing the problem; presenting the solution; using comparables; making the ask.",materials:"Recorded pitches and demo-day talks; pitch frameworks.",keywords:["product pitch structure","feature pitch example"],tasks:["Pitch an idea in 2 minutes","Frame a problem before the solution","Make a clear ask"],output:"Deliver a persuasive 2-minute pitch with a clear problem, solution and ask.",hw:"Write a one-paragraph pitch for an idea."},
+    {n:"06",title:"Demos & Demo Days",goal:"Run a live demo or demo-day segment clearly.",vocab:"demo, walkthrough, highlight, known issue, work in progress, what's next.",func:"Narrating a demo; highlighting key moments; managing the unexpected (\u201Cnormally this\u2026\u201D).",materials:"Recorded product demos; demo-day talks.",keywords:["product demo presentation example","demo day pitch"],tasks:["Narrate a demo of something you know","Highlight three key moments","Recover from a demo glitch verbally"],output:"Run a 3-minute demo with clear narration and highlights.",hw:"Plan a demo script for something you work on."},
+    {n:"07",title:"Tailoring to the Audience",goal:"Adapt content and depth to the audience and time.",vocab:"audience, depth, technical vs. non-technical, time-box, executive summary, deep dive.",func:"Adjusting depth; giving an executive summary vs. a deep dive; respecting the clock.",materials:"Same content pitched to different audiences; communication articles.",keywords:["tailoring presentation to audience","executive summary vs detail"],tasks:["Pitch the same idea two ways","Give a 30-second executive summary","Cut a talk to half the time"],output:"Present one idea to two different audiences, adjusting depth and framing.",hw:"Write an executive summary and a detailed version of one point."},
+    {n:"08",title:"Handling Q&A",goal:"Field questions confidently, including tough ones.",vocab:"clarify, rephrase, defer, follow-up, I don't know but, great question, to be honest.",func:"Buying time; clarifying the question; answering concisely; deferring gracefully; admitting limits.",materials:"Q&A segments from talks; Q&A handling guides.",keywords:["handling questions presentation","Q&A public speaking tips"],tasks:["Field rapid-fire questions","Handle a hostile question calmly","Defer a question gracefully"],output:"Give a short talk and handle a live, unpredictable Q&A.",hw:"List 5 tough questions on your topic and draft answers."},
+    {n:"09",title:"Defending & Conceding",goal:"Defend an idea and concede gracefully where right.",vocab:"valid point, I'd push back on, the trade-off is, fair, I take that on board, let me revise.",func:"Defending with reasons; conceding gracefully; revising on the fly; staying composed.",materials:"Debate and panel clips; persuasion articles.",keywords:["defending your idea meeting","conceding gracefully debate"],tasks:["Defend an idea under pushback","Concede a point gracefully","Revise a position live"],output:"Pitch an idea, then defend or revise it through a challenging discussion.",hw:"Record yourself defending an idea against two objections."},
+    {n:"10",title:"Final Presentation",goal:"Deliver a full, polished presentation and field Q&A; consolidate.",vocab:"overview, key points, demo, takeaway, ask, next steps, thank you.",func:"Full arc delivery; signposting; demo narration; Q&A; strong close.",materials:"Exemplary full talks as models.",keywords:["best conference talk example","full presentation walkthrough"],tasks:["Deliver a full presentation","Run a demo segment","Handle Q&A and close strongly"],output:"Course consolidation + final-project prep: a full presentation with demo and Q&A.",hw:"Prepare the assessment presentation."}
+  ],
+  assessment:{
+    title:"Mini-project: \u201CThe Pitch\u201D",
+    sub:"A realistic task checking structure, delivery, persuasion and Q&A handling.",
+    steps:[
+      {t:"Present",p:"Each learner delivers a 4\u20135 minute presentation or pitch with a clear arc and a demo or visual."},
+      {t:"Defend",p:"They handle a live Q&A, including a tough or unexpected question."},
+      {t:"Tailor",p:"They give a 30-second executive summary of the same idea for a different audience."}
+    ],
+    grade:"structure \u00b7 delivery & confidence \u00b7 persuasiveness \u00b7 Q&A handling \u00b7 fluency + short written component: a one-paragraph pitch and a talk outline."
+  }
+},
+
+/* =========================================================
+   SHARED BLOCK 2 - MEETINGS & DAILY COMMUNICATION
+   ========================================================= */
+{
+  id:"meetings",
+  group:"shared",
+  tag:"SHARED",
+  title:"Meetings & Daily Communication",
+  subtitle:"Standups, syncs, retros and speaking up with confidence",
+  level:"B1+",
+  audience:"All roles",
+  blurb:"A cross-role block on the everyday spoken communication of a studio: giving clear standup updates, contributing to and facilitating syncs and retros, interrupting and re-entering a busy conversation, and being understood the first time in a fast, multicultural meeting.",
+  outcomes:[
+    "Give a clear, concise standup update and flag blockers.",
+    "Contribute confidently to syncs, planning and retros.",
+    "Interrupt, hold the floor and re-enter a conversation politely.",
+    "Facilitate a short meeting with an agenda and outcomes.",
+    "Ask for and give clarification without friction.",
+    "Capture and follow up on action items.",
+    "Communicate clearly under time pressure and across accents."
+  ],
+  vocabSets:[
+    {h:"Standup & status", tag:"STATUS", chips:["in progress","blocked","on track","slipping","done","picking up","handing off","parked"]},
+    {h:"Meeting flow", tag:"FLOW", chips:["agenda","action item","owner","follow-up","circle back","take offline","timebox","wrap up"]},
+    {h:"Turn-taking", tag:"FLOOR", chips:["can I jump in","building on that","to add to that","sorry to interrupt","go ahead","you go first"]},
+    {h:"Functional phrases", tag:"PHRASES", chips:["just to clarify…","let's park that","can we come back to…","I'm blocked on…","so the action is…"]}
+  ],
+  modules:[
+    {n:"01",title:"Meetings in a Studio",goal:"Map the meetings you attend and set goals.",vocab:"standup, sync, planning, retro, one-on-one, all-hands, cadence.",func:"Describing your meetings; stating what's hard (\u201CI struggle to\u2026\u201D); setting goals.",materials:"Articles on team meeting types; agile ceremony overviews.",keywords:["agile ceremonies explained","types of team meetings"],tasks:["List and describe your meetings","Say what you find hard","Set two goals"],output:"1-minute overview of your meetings and your communication goals.",hw:"Note one meeting that went badly and why."},
+    {n:"02",title:"The Standup Update",goal:"Give a crisp standup update.",vocab:"yesterday, today, blockers, done, in progress, on track, heads-up.",func:"The three-part update; flagging blockers; keeping it short.",materials:"Standup format guides; example updates.",keywords:["good standup update example","daily standup best practices"],tasks:["Give a 30-second update","Trim a rambling update","Flag a blocker clearly"],output:"Deliver a clear standup update in under a minute.",hw:"Write your standup update for an imaginary day."},
+    {n:"03",title:"Flagging Blockers & Asking for Help",goal:"Surface blockers and ask for help without hesitation.",vocab:"blocked on, waiting on, need, unblock, dependency, escalate, could someone.",func:"Stating the blocker and the ask; escalating; offering to help.",materials:"Articles on async/sync help-seeking; team-norms posts.",keywords:["asking for help at work","unblocking team members"],tasks:["Flag a blocker and make an ask","Escalate an old blocker","Offer help to unblock someone"],output:"Surface a blocker in a standup and make a clear, specific ask.",hw:"Write three blocker statements with clear asks."},
+    {n:"04",title:"Taking the Floor",goal:"Interrupt, contribute and re-enter politely.",vocab:"can I jump in, building on that, sorry to interrupt, to add, go ahead.",func:"Interrupting politely; building on others; reclaiming a turn; yielding.",materials:"Recorded meetings showing turn-taking; turn-taking guides.",keywords:["interrupting politely meetings","turn taking in conversation"],tasks:["Interrupt politely in a busy chat","Build on a colleague's point","Reclaim the floor after being cut off"],output:"Contribute to a fast simulated discussion, taking and yielding the floor smoothly.",hw:"List 6 phrases for jumping into a conversation."},
+    {n:"05",title:"Clarifying & Checking Understanding",goal:"Ask for and give clarification cleanly.",vocab:"just to clarify, do you mean, so what you're saying is, let me check, to confirm.",func:"Clarifying; paraphrasing back; confirming; checking you were understood.",materials:"Articles on active listening; clarification phrase banks.",keywords:["active listening at work","clarifying questions phrases"],tasks:["Paraphrase a confusing point","Ask three clarifying questions","Confirm a decision back"],output:"Run a short exchange where you clarify and confirm a fuzzy request.",hw:"Write 5 clarifying questions for a vague brief."},
+    {n:"06",title:"Syncs & Planning",goal:"Contribute to planning and sync meetings.",vocab:"estimate, capacity, priority, sequencing, dependency, commit, stretch.",func:"Estimating; raising dependencies; committing or pushing back; sequencing work.",materials:"Sprint-planning guides; planning-meeting examples.",keywords:["sprint planning meeting guide","estimation planning agile"],tasks:["Give an estimate and reasoning","Raise a dependency in planning","Push back on an over-commit"],output:"Contribute to a mock planning session: estimate, flag a dependency, commit.",hw:"Write estimates and reasoning for three tasks."},
+    {n:"07",title:"Retrospectives",goal:"Give and receive feedback in a retro constructively.",vocab:"what went well, what to improve, action, blameless, candid, takeaway.",func:"Giving candid but kind feedback; receiving it; agreeing actions.",materials:"Retro formats and facilitation guides.",keywords:["retrospective format examples","blameless retrospective"],tasks:["Share a 'went well' and a 'to improve'","Receive feedback gracefully","Agree a retro action"],output:"Take part in a mock retro: contribute candidly and agree on one action.",hw:"Write your own retro notes for a recent period."},
+    {n:"08",title:"Facilitating a Meeting",goal:"Run a short meeting with an agenda and outcomes.",vocab:"agenda, timebox, parking lot, action item, owner, decision, recap.",func:"Opening; timeboxing; redirecting; capturing actions; closing.",materials:"Facilitation guides; agenda templates.",keywords:["how to facilitate a meeting","meeting agenda template"],tasks:["Open a meeting with an agenda","Redirect a tangent","Close with actions and owners"],output:"Facilitate a 5-minute meeting segment from agenda to action items.",hw:"Write an agenda and a recap for a meeting."},
+    {n:"09",title:"Communicating Across Accents & Cultures",goal:"Be understood and understand others in a diverse team.",vocab:"rephrase, slow down, in other words, did that make sense, no worries.",func:"Rephrasing for clarity; checking comprehension kindly; adjusting pace; handling misunderstandings.",materials:"Articles on communicating in multicultural teams.",keywords:["communicating multicultural teams","clear communication non native speakers"],tasks:["Rephrase a misunderstood point","Check understanding kindly","Recover from a miscommunication"],output:"Navigate a simulated cross-cultural misunderstanding to a clear resolution.",hw:"Note two phrases to use when you're not understood."},
+    {n:"10",title:"Putting It Together & Final Project",goal:"Run and contribute to a full meeting; consolidate.",vocab:"agenda, update, blocker, decision, action, owner, recap.",func:"Full meeting participation: updating, contributing, facilitating, capturing.",materials:"Exemplary meeting recordings as models.",keywords:["effective team meeting example","well run meeting"],tasks:["Run a full short meeting","Contribute updates and blockers","Capture and recap actions"],output:"Course consolidation + final-project prep: facilitate and take part in a full meeting.",hw:"Prepare the assessment role-play."}
+  ],
+  assessment:{
+    title:"Mini-project: \u201CThe Team Meeting\u201D",
+    sub:"A realistic task checking standup clarity, contribution and facilitation.",
+    steps:[
+      {t:"Update",p:"Each learner gives a clear standup update and flags a blocker with an ask."},
+      {t:"Contribute",p:"They take part in a fast sync: interrupting, building, clarifying smoothly."},
+      {t:"Facilitate",p:"Each learner facilitates a short segment, capturing actions and owners."}
+    ],
+    grade:"clarity \u00b7 conciseness \u00b7 turn-taking \u00b7 facilitation \u00b7 fluency + short written component: an agenda and a meeting recap with actions."
+  }
+},
+
+/* =========================================================
+   SHARED BLOCK 3 - CROSS-FUNCTIONAL COLLABORATION
+   ========================================================= */
+{
+  id:"crossfunctional",
+  group:"shared",
+  tag:"SHARED",
+  title:"Cross-functional Collaboration",
+  subtitle:"Working across dev, art, design, QA and production",
+  level:"B1+",
+  audience:"All roles",
+  blurb:"A cross-role block on communicating between disciplines: aligning on requirements, negotiating handoffs and dependencies, resolving friction between teams, and reaching shared decisions when dev, art, design, QA and production all have a stake.",
+  outcomes:[
+    "Align with other disciplines on requirements and shared understanding.",
+    "Negotiate handoffs and dependencies between teams.",
+    "Raise concerns and disagree across disciplines diplomatically.",
+    "Resolve friction and find common ground between teams.",
+    "Run a cross-functional kickoff and agree on ownership.",
+    "Translate your discipline's needs for other disciplines.",
+    "Follow up in writing to keep teams aligned."
+  ],
+  vocabSets:[
+    {h:"Alignment", tag:"ALIGN", chips:["requirements","spec","alignment","shared understanding","on the same page","assumption","acceptance criteria"]},
+    {h:"Handoffs", tag:"HANDOFF", chips:["handoff","dependency","blocker","sign-off","ownership","ready for","downstream","upstream"]},
+    {h:"Negotiation", tag:"NEGOTIATE", chips:["trade-off","scope","feasibility","compromise","common ground","priority","constraint"]},
+    {h:"Functional phrases", tag:"PHRASES", chips:["are we on the same page about…","just to confirm, you need…","from our side…","the constraint on our end is…","let's find a middle ground"]}
+  ],
+  modules:[
+    {n:"01",title:"The Disciplines & How They Work",goal:"Understand and describe how other disciplines work.",vocab:"discipline, dev, art, design, QA, production, pipeline, handoff.",func:"Describing your discipline to others; asking about theirs; mapping the interfaces.",materials:"Cross-discipline overview articles; studio team-structure posts.",keywords:["game studio team structure","game dev disciplines explained"],tasks:["Explain your discipline to a 'non-expert'","Map where two disciplines connect","Ask good questions about another role"],output:"Explain your discipline and its main interfaces with two others.",hw:"Write 5 sentences on how your work affects another team."},
+    {n:"02",title:"Aligning on Requirements",goal:"Reach genuine shared understanding on a requirement.",vocab:"requirement, spec, assumption, acceptance criteria, ambiguity, shared understanding.",func:"Confirming understanding; surfacing assumptions; pinning down ambiguity; agreeing criteria.",materials:"Articles on requirements clarity; acceptance-criteria guides.",keywords:["writing clear requirements","acceptance criteria examples"],tasks:["Pin down a vague requirement","Surface hidden assumptions","Agree acceptance criteria"],output:"Take a fuzzy request and align with a 'partner' on clear, agreed requirements.",hw:"Rewrite a vague requirement as clear acceptance criteria."},
+    {n:"03",title:"Handoffs & Dependencies",goal:"Negotiate clean handoffs and manage dependencies.",vocab:"handoff, dependency, ready for, blocker, upstream, downstream, sign-off, ownership.",func:"Defining 'done' for a handoff; flagging dependencies; agreeing ownership and timing.",materials:"Articles on handoffs and dependency management.",keywords:["clean handoff between teams","managing dependencies cross team"],tasks:["Define 'ready for handoff'","Negotiate a dependency's timing","Agree ownership at a boundary"],output:"Negotiate a handoff between two teams with clear 'done' criteria and timing.",hw:"Write a handoff checklist for a task."},
+    {n:"04",title:"Translating Between Disciplines",goal:"Make your needs understandable to another discipline.",vocab:"in your terms, the impact on you is, what I need from you is, plain terms, jargon.",func:"Avoiding jargon; framing in the other's terms; explaining impact on them.",materials:"Articles on cross-discipline communication; translation examples.",keywords:["explaining your work to other teams","avoiding jargon cross functional"],tasks:["Explain a need without jargon","Frame impact in the other's terms","Decode another discipline's jargon"],output:"Explain a discipline-specific need to a 'non-expert' so they can act on it.",hw:"Rewrite a jargon-heavy message for another team."},
+    {n:"05",title:"Raising Concerns Across Teams",goal:"Raise concerns and disagree with another discipline diplomatically.",vocab:"concern, risk, from our side, push back, respectfully, trade-off, implication.",func:"Raising a concern early; disagreeing respectfully; framing implications.",materials:"Articles on diplomatic disagreement; collaboration write-ups.",keywords:["disagreeing respectfully at work","raising concerns with another team"],tasks:["Raise a concern to another team","Disagree without friction","Frame an implication clearly"],output:"Raise a cross-team concern and discuss it to a constructive outcome.",hw:"Draft a message raising a concern diplomatically."},
+    {n:"06",title:"Cross-Functional Kickoffs",goal:"Run a kickoff that aligns multiple disciplines.",vocab:"kickoff, scope, ownership, dependency, timeline, open question, next step.",func:"Opening a kickoff; drawing out each discipline; agreeing ownership and next steps.",materials:"Kickoff agendas and facilitation guides.",keywords:["project kickoff meeting agenda","feature kickoff cross functional"],tasks:["Run a kickoff with three roles","Draw out a quiet discipline","Agree ownership and next steps"],output:"Run a kickoff for a fictional feature involving three disciplines.",hw:"Write a kickoff agenda for a cross-team feature."},
+    {n:"07",title:"Resolving Friction",goal:"Find common ground when two teams are stuck.",vocab:"friction, deadlock, common ground, compromise, interests, position, win-win.",func:"Separating positions from interests; proposing compromise; de-escalating.",materials:"Articles on resolving cross-team conflict; negotiation basics.",keywords:["resolving conflict between teams","finding common ground negotiation"],tasks:["Find common ground in a deadlock","Propose a compromise","De-escalate a tense exchange"],output:"Resolve a stuck cross-team disagreement to a workable compromise.",hw:"Record yourself proposing a compromise in a conflict."},
+    {n:"08",title:"Negotiating Scope & Feasibility",goal:"Negotiate what's feasible across disciplines.",vocab:"feasibility, scope, capacity, trade-off, must-have, phase, constraint.",func:"Stating constraints; proposing trade-offs; negotiating a feasible scope.",materials:"Articles on feasibility and scope negotiation.",keywords:["feasibility discussion engineering design","scope negotiation cross functional"],tasks:["State your constraints to another team","Negotiate a feasible scope","Propose a phased approach"],output:"Negotiate a feature's scope across disciplines to a feasible, agreed plan.",hw:"Write a constraints-and-options note for a feature."},
+    {n:"09",title:"Following Up in Writing",goal:"Keep teams aligned with clear written follow-ups.",vocab:"recap, decisions, action items, owner, next steps, open questions, FYI.",func:"Summarising decisions; assigning actions; flagging open questions; keeping it scannable.",materials:"Examples of good follow-up notes; async-writing guides.",keywords:["meeting follow up email example","clear written recap work"],tasks:["Write a follow-up after a kickoff","Summarise decisions and owners","Flag open questions clearly"],output:"Write a follow-up that keeps three teams aligned after a meeting.",hw:"Write a follow-up note from given meeting notes."},
+    {n:"10",title:"Putting It Together & Final Project",goal:"Run an end-to-end cross-functional scenario; consolidate.",vocab:"align, handoff, concern, compromise, decision, follow-up.",func:"Aligning, negotiating, resolving and following up across a full scenario.",materials:"Cross-functional case studies and postmortems.",keywords:["cross functional collaboration case study","game development team collaboration"],tasks:["Run a full cross-team scenario","Resolve a friction point","Follow up in writing"],output:"Course consolidation + final-project prep: a full cross-functional scenario with written follow-up.",hw:"Prepare the assessment role-play."}
+  ],
+  assessment:{
+    title:"Mini-project: \u201CThe Feature Kickoff\u201D",
+    sub:"A realistic task checking alignment, negotiation and diplomatic disagreement across roles.",
+    steps:[
+      {t:"Kickoff",p:"Each learner runs or co-runs a kickoff aligning three disciplines on a feature."},
+      {t:"Resolve",p:"They raise a concern and resolve a friction point to a compromise."},
+      {t:"Follow up",p:"They write a follow-up keeping all teams aligned on decisions and actions."}
+    ],
+    grade:"clarity \u00b7 alignment skill \u00b7 diplomatic disagreement \u00b7 negotiation \u00b7 fluency + short written component: a kickoff agenda and a follow-up note."
+  }
+},
+
+/* =========================================================
+   SHARED BLOCK 4 - EMAIL & ASYNC WRITING
+   ========================================================= */
+{
+  id:"async",
+  group:"shared",
+  tag:"SHARED",
+  title:"Email & Async Writing",
+  subtitle:"Clear written communication for distributed teams",
+  level:"B1+",
+  audience:"All roles",
+  blurb:"A cross-role block on written workplace communication: emails, chat messages, and comments in tools like Jira and Confluence. Learners practise writing that is clear on the first read, gets a decision without a meeting, and works across time zones and first languages. (Speaking practice frames and reviews every written task.)",
+  outcomes:[
+    "Write emails and messages that are clear and actionable on first read.",
+    "Write effective comments and updates in project tools.",
+    "Summarise decisions and assign action items in writing.",
+    "Make requests, give updates and raise issues asynchronously.",
+    "Adjust tone and formality for the audience and channel.",
+    "Write so a decision can be made without a meeting.",
+    "Discuss and revise written communication out loud."
+  ],
+  vocabSets:[
+    {h:"Email structure", tag:"EMAIL", chips:["subject line","greeting","ask","context","TL;DR","action required","sign-off","CC vs BCC"]},
+    {h:"Async signals", tag:"ASYNC", chips:["FYI","heads-up","blocked on","follow-up","recap","thread","loop in","EOD","by Friday"]},
+    {h:"Tone", tag:"TONE", chips:["formal","casual","direct","warm","polite","concise","tactful"]},
+    {h:"Functional phrases", tag:"PHRASES", chips:["just flagging that…","could you…by…","quick recap:","for visibility…","no action needed"]}
+  ],
+  modules:[
+    {n:"01",title:"Why Writing Matters in Distributed Teams",goal:"See what clear async writing solves and set goals.",vocab:"async, distributed, time zone, single source of truth, scannable, actionable.",func:"Evaluating messages; describing what's unclear; setting goals.",materials:"Articles on async/remote communication; writing-clarity pieces.",keywords:["async communication remote teams","clear writing at work"],tasks:["Critique an unclear message out loud","Say what makes a message scannable","Set two goals"],output:"Give a 1-minute critique of a confusing message and how you'd fix it.",hw:"Find a message you sent and note one improvement."},
+    {n:"02",title:"The Clear Email",goal:"Write an email that's clear and actionable on first read.",vocab:"subject line, ask, context, TL;DR, action required, deadline, sign-off.",func:"Front-loading the ask; giving just enough context; writing a useful subject line.",materials:"Examples of clear vs. unclear emails; email-writing guides.",keywords:["how to write clear emails","effective email examples work"],tasks:["Write an email with a front-loaded ask","Fix a buried-ask email","Write three subject lines"],output:"Write a clear, actionable email and read it aloud for feedback.",hw:"Rewrite a vague email to be clear and actionable."},
+    {n:"03",title:"Making Requests",goal:"Make requests that are specific and easy to say yes to.",vocab:"could you, would you mind, by EOD, by Friday, the ask is, if possible, no rush.",func:"Specifying what, who, by when; softening; giving a clear deadline.",materials:"Articles on making good requests; polite-request phrase banks.",keywords:["making requests politely email","clear ask at work"],tasks:["Turn a vague request into a specific one","Add a clear deadline and owner","Soften an abrupt request"],output:"Write three requests with a clear what, who and when.",hw:"Draft a request you actually need to send."},
+    {n:"04",title:"Giving Updates Asynchronously",goal:"Write status updates that don't need a meeting.",vocab:"recap, progress, blocked on, next, on track, ETA, for visibility.",func:"Structuring an update; flagging blockers; giving an ETA; making it skimmable.",materials:"Async status-update examples; update templates.",keywords:["async status update example","written progress update work"],tasks:["Write a skimmable status update","Flag a blocker in writing","Give a clear ETA"],output:"Write an async status update that answers questions before they're asked.",hw:"Write your weekly update for an imaginary project."},
+    {n:"05",title:"Comments in Project Tools",goal:"Write effective comments in tools like Jira and Confluence.",vocab:"comment, thread, mention, resolve, follow-up, context, decision.",func:"Adding context; tagging the right person; resolving threads; keeping comments useful.",materials:"Guides on commenting in project tools; examples of good ticket comments.",keywords:["good Jira comments examples","Confluence comment best practices"],tasks:["Comment usefully on a ticket","Tag the right owner with a clear ask","Resolve a thread with a summary"],output:"Write a set of useful tool comments on a sample ticket.",hw:"Write three ticket comments for given scenarios."},
+    {n:"06",title:"Summarising & Capturing Decisions",goal:"Summarise discussions and capture decisions in writing.",vocab:"recap, decision, rationale, action item, owner, open question, next step.",func:"Summarising neutrally; recording decisions and reasons; assigning actions.",materials:"Examples of decision logs and recaps; documentation guides.",keywords:["decision log example","meeting recap template"],tasks:["Summarise a discussion neutrally","Capture decisions and owners","Record an open question"],output:"Write a recap of a discussion with decisions, owners and open questions.",hw:"Turn given notes into a clean recap."},
+    {n:"07",title:"Tone & Formality",goal:"Match tone and formality to audience and channel.",vocab:"formal, casual, direct, warm, tactful, register, channel.",func:"Adjusting register; warming up a cold message; staying professional in chat.",materials:"Articles on tone at work; same message in different registers.",keywords:["tone in workplace writing","formal vs casual email"],tasks:["Rewrite a message in two registers","Warm up a blunt message","Match tone to channel"],output:"Rewrite one message for three different audiences and channels.",hw:"Write a formal and a casual version of one message."},
+    {n:"08",title:"Raising Issues in Writing",goal:"Raise problems and risks in writing without drama.",vocab:"flagging, risk, concern, impact, proposed fix, heads-up, for awareness.",func:"Flagging neutrally; stating impact; proposing a fix; avoiding blame.",materials:"Articles on raising issues in writing; incident-update examples.",keywords:["raising issues in writing work","flagging risks email"],tasks:["Flag a risk in writing","State impact without blame","Propose a fix in a message"],output:"Write a message raising an issue with impact and a proposed fix.",hw:"Draft an issue-flag message for a scenario."},
+    {n:"09",title:"Threads, Visibility & Knowing the Channel",goal:"Choose the right channel and keep threads useful.",vocab:"thread, channel, DM, public vs. private, for visibility, take it to, overcommunicate.",func:"Choosing channel; keeping threads focused; deciding when to take it to a call.",materials:"Articles on channel choice and async etiquette.",keywords:["choosing the right communication channel","async etiquette teams"],tasks:["Decide the right channel for a message","Keep a sprawling thread focused","Decide when to switch to a call"],output:"Triage three scenarios to the right channel and draft the message.",hw:"Note your team's channels and what each is for."},
+    {n:"10",title:"Putting It Together & Final Project",goal:"Handle a full written-communication scenario; consolidate.",vocab:"email, update, request, recap, issue, comment, follow-up.",func:"Producing a coherent set of written communications for one scenario.",materials:"Workplace-writing case examples.",keywords:["workplace writing examples","professional communication samples"],tasks:["Handle a multi-message scenario","Produce email, update and recap","Review and tighten your own writing"],output:"Course consolidation + final-project prep: a full set of written communications for one scenario.",hw:"Prepare the assessment writing pack."}
+  ],
+  assessment:{
+    title:"Mini-project: \u201CThe Communication Pack\u201D",
+    sub:"A realistic task checking clarity, structure, tone and actionability in writing, framed by spoken review.",
+    steps:[
+      {t:"Write",p:"Each learner produces a pack for one scenario: an email, an async status update, and a tool comment."},
+      {t:"Recap",p:"They write a decision recap with owners and open questions."},
+      {t:"Defend",p:"They present and defend their choices of tone, structure and channel out loud."}
+    ],
+    grade:"clarity \u00b7 actionability \u00b7 tone control \u00b7 structure \u00b7 spoken rationale + the written pack itself as the core artifact."
+  }
+},
+
+/* =========================================================
+   SPECIALIST BLOCK 1 - LIVEOPS / COMMUNITY / SUPPORT
+   ========================================================= */
+{
+  id:"liveops",
+  group:"deep",
+  tag:"SPECIALIST",
+  title:"English for LiveOps / Community / Support",
+  subtitle:"Player-facing communication, brand tone and live incidents",
+  level:"B1+",
+  audience:"LiveOps / Community / Player Support",
+  blurb:"For the teams who talk to players. Builds the English to write patch notes and announcements, respond to the community in brand voice, handle complaints and controversy, and communicate calmly and clearly during live incidents, under pressure and in public.",
+  outcomes:[
+    "Write patch notes, announcements and player-facing copy in brand voice.",
+    "Respond to community feedback, including criticism, professionally.",
+    "De-escalate complaints and handle controversy.",
+    "Communicate clearly and calmly during a live incident.",
+    "Report community sentiment to internal teams.",
+    "Adjust tone to the platform and the moment.",
+    "Balance honesty, empathy and brand voice under pressure."
+  ],
+  vocabSets:[
+    {h:"Live & releases", tag:"LIVE", chips:["patch notes","hotfix","downtime","maintenance","rollout","event","season","known issue","compensation"]},
+    {h:"Community", tag:"COMMUNITY", chips:["reception","sentiment","feedback","polarising","backlash","goodwill","engagement","escalation"]},
+    {h:"Tone & voice", tag:"VOICE", chips:["brand voice","empathy","transparency","apology","reassurance","register","on-brand"]},
+    {h:"Functional phrases", tag:"PHRASES", chips:["we hear you…","here's what we're doing…","we know this is frustrating…","thanks for your patience…","an update on…"]}
+  ],
+  modules:[
+    {n:"01",title:"Your Role & the Player Relationship",goal:"Introduce your role and how you represent the studio to players.",vocab:"LiveOps, community manager, support, player-facing, brand, voice, channel.",func:"Describing your role; explaining the player relationship; locating your channels.",materials:"Community-management interviews and articles; LiveOps overviews.",keywords:["community manager role games","LiveOps explained games"],tasks:["Pair interview about each other's role","Describe your channels and audience","Explain how you represent the studio"],output:"2-minute spoken intro: your role and how you talk to players.",hw:"Record a 60-second description of your community channels."},
+    {n:"02",title:"Writing Patch Notes & Announcements",goal:"Write clear, on-tone patch notes and announcements.",vocab:"patch notes, fixes, improvements, known issues, balance changes, new content, TL;DR.",func:"Structuring notes; writing clear change lines; setting expectations; matching tone.",materials:"Real patch notes and announcement posts from live games.",keywords:["game patch notes examples","game update announcement post"],tasks:["Write patch notes from a change list","Write a clear announcement","Match the tone to the brand"],output:"Write a set of patch notes and a short announcement in a chosen brand voice.",hw:"Rewrite a dry change list as readable patch notes."},
+    {n:"03",title:"Responding to Community Feedback",goal:"Respond to feedback, including criticism, professionally.",vocab:"feedback, criticism, valid point, we hear you, looking into it, no promises, transparency.",func:"Acknowledging; responding to criticism without defensiveness; being honest about limits.",materials:"Community responses and AMAs from studios; community-management guides.",keywords:["community manager responding criticism","studio community response example"],tasks:["Respond to a critical comment","Acknowledge feedback honestly","Avoid over-promising"],output:"Draft professional responses to three pieces of community feedback.",hw:"Write a response to a critical comment scenario."},
+    {n:"04",title:"De-escalation & Difficult Players",goal:"De-escalate complaints and handle difficult interactions.",vocab:"frustration, empathy, de-escalate, boundary, escalate, resolution, calm.",func:"Empathising; de-escalating; setting boundaries kindly; knowing when to escalate.",materials:"Support / de-escalation guides; customer-communication articles.",keywords:["de-escalation customer support","handling angry customers communication"],tasks:["De-escalate an angry message","Set a boundary kindly","Decide when to escalate"],output:"Handle a difficult player interaction from frustration to resolution.",hw:"Record yourself de-escalating two scenarios."},
+    {n:"05",title:"Brand Voice & Tone",goal:"Write consistently in a defined brand voice across moments.",vocab:"brand voice, register, playful vs. serious, on-brand, consistency, persona.",func:"Matching voice; shifting register for serious vs. light moments; staying consistent.",materials:"Brand voice/style guides; examples of strong game brand voices.",keywords:["brand voice guide examples","game brand tone of voice"],tasks:["Write the same message in two brand voices","Shift register for a serious moment","Audit a message for on-brand tone"],output:"Write three messages (light, neutral and serious) in one consistent brand voice.",hw:"Define a short brand-voice guide and write to it."},
+    {n:"06",title:"Live Incident Communication",goal:"Communicate calmly and clearly during downtime or an incident.",vocab:"downtime, outage, investigating, identified, resolved, ETA, compensation, status update.",func:"Posting incident updates; giving honest ETAs; reassuring without over-promising; closing out.",materials:"Real incident/downtime update posts and status pages.",keywords:["game server downtime announcement","incident status update example"],tasks:["Post a series of incident updates","Give an honest ETA","Close out an incident message"],output:"Run a simulated incident: post initial, mid and resolution updates calmly.",hw:"Write an incident-update sequence for a scenario."},
+    {n:"07",title:"Handling Controversy",goal:"Communicate through a controversy or backlash professionally.",vocab:"backlash, polarising, walk back, clarify, apology, sincere, accountability.",func:"Acknowledging without panic; clarifying; apologising sincerely when warranted; outlining next steps.",materials:"Case studies of studio responses to controversy.",keywords:["game studio controversy response","handling community backlash"],tasks:["Draft a response to a backlash","Write a sincere apology","Outline next steps publicly"],output:"Draft a public response to a simulated controversy with acknowledgement and next steps.",hw:"Write a response to a controversy scenario."},
+    {n:"08",title:"Reporting Sentiment Internally",goal:"Report community sentiment clearly to internal teams.",vocab:"sentiment, signal, recurring theme, hot topic, severity, recommendation, summary.",func:"Summarising sentiment; separating signal from noise; recommending action internally.",materials:"Examples of community sentiment reports; feedback-loop articles.",keywords:["community sentiment report","player feedback loop teams"],tasks:["Summarise community sentiment","Flag a recurring theme","Recommend an internal action"],output:"Present a community sentiment summary to 'internal teams' with a recommendation.",hw:"Write a short sentiment report from sample comments."},
+    {n:"09",title:"Cross-Functional Communication",goal:"Work with dev, design and production on player-facing matters.",vocab:"stakeholder, messaging, alignment, sign-off, embargo, coordinated, talking points.",func:"Aligning on messaging; getting sign-off; coordinating timing; agreeing talking points.",materials:"Articles on coordinating comms with internal teams.",keywords:["coordinating community communication teams","messaging alignment internal"],tasks:["Align on messaging with 'dev'","Agree talking points","Coordinate an announcement's timing"],output:"Coordinate a player-facing announcement with two internal teams.",hw:"Write talking points and a follow-up for a coordinated announcement."},
+    {n:"10",title:"Putting It Together & Final Project",goal:"Handle an end-to-end live scenario; consolidate.",vocab:"announcement, response, incident, sentiment, controversy, recap.",func:"Producing coordinated player-facing and internal communication for one scenario.",materials:"Full live-ops communication case studies.",keywords:["live ops communication case study","community management case study games"],tasks:["Handle a full live scenario","Produce player-facing and internal comms","Review and tighten tone"],output:"Course consolidation + final-project prep: a full live scenario with coordinated communication.",hw:"Prepare the assessment scenario."}
+  ],
+  assessment:{
+    title:"Mini-project: \u201CThe Live Scenario\u201D",
+    sub:"A realistic task checking player-facing writing, tone control and calm under pressure.",
+    steps:[
+      {t:"Announce",p:"Each learner writes patch notes and an announcement in a defined brand voice."},
+      {t:"Respond",p:"They handle community criticism and de-escalate a difficult interaction."},
+      {t:"Incident",p:"They run a simulated live incident, posting calm, honest updates to resolution."}
+    ],
+    grade:"clarity \u00b7 brand-voice control \u00b7 de-escalation \u00b7 composure under pressure \u00b7 fluency + written component: patch notes, an announcement and an incident sequence."
+  }
+},
+
+/* =========================================================
+   SPECIALIST BLOCK 2 - PRODUCT / ANALYTICS
+   ========================================================= */
+{
+  id:"analytics",
+  group:"deep",
+  tag:"SPECIALIST",
+  title:"English for Product / Analytics",
+  subtitle:"Presenting metrics, framing tests and telling data stories",
+  level:"B1+",
+  audience:"Product / Data / Analytics",
+  blurb:"For product and analytics professionals who need to turn numbers into decisions. Builds the English to present metrics, frame A/B tests, tell a clear data story, make recommendations from evidence, and defend conclusions to non-analyst stakeholders.",
+  outcomes:[
+    "Present metrics and KPIs clearly to non-analyst audiences.",
+    "Frame and explain A/B tests and experiments.",
+    "Tell a data story: finding, meaning, recommendation.",
+    "Distinguish correlation, causation and significance in plain words.",
+    "Make and defend recommendations from data.",
+    "Handle sceptical questions about data and method.",
+    "Communicate uncertainty honestly."
+  ],
+  vocabSets:[
+    {h:"Metrics", tag:"METRICS", chips:["KPI","DAU/MAU","retention","conversion","churn","ARPU","funnel","cohort","baseline","uplift"]},
+    {h:"Experiments", tag:"TESTS", chips:["A/B test","control","variant","hypothesis","significance","sample size","confidence","result"]},
+    {h:"Reasoning", tag:"REASONING", chips:["correlation","causation","trend","outlier","noise","driver","leading indicator","directional"]},
+    {h:"Functional phrases", tag:"PHRASES", chips:["the headline is…","this correlates with… but…","based on this, I'd suggest…","we're not confident enough to…","directionally, it looks like…"]}
+  ],
+  modules:[
+    {n:"01",title:"Your Role & the Data You Own",goal:"Introduce your role and the metrics you work with.",vocab:"product analyst, data, metric, KPI, dashboard, stakeholder, decision.",func:"Describing your role; explaining what you measure and why; locating data in decisions.",materials:"Product-analytics role articles and talks; analytics overviews.",keywords:["product analyst role explained","game analytics overview"],tasks:["Pair interview about each other's role","Describe a metric you own","Explain how data feeds a decision"],output:"2-minute spoken intro: your role and the key metrics you work with.",hw:"Record a 60-second description of one metric you track."},
+    {n:"02",title:"Talking About Metrics",goal:"Explain core metrics clearly to non-analysts.",vocab:"DAU/MAU, retention, conversion, churn, ARPU, funnel, cohort, baseline.",func:"Defining metrics in plain terms; relating them to outcomes; avoiding jargon.",materials:"Analytics glossaries and explainer articles for games/product.",keywords:["game metrics explained DAU retention","product metrics for non analysts"],tasks:["Define three metrics in plain terms","Relate a metric to a business outcome","Strip jargon from a metric explanation"],output:"Explain three key metrics so a non-analyst understands what they mean and why they matter.",hw:"Write plain-English definitions of five metrics."},
+    {n:"03",title:"The Funnel & the Cohort",goal:"Explain funnels and cohorts and what they reveal.",vocab:"funnel, step, drop-off, conversion rate, cohort, retention curve, segment.",func:"Walking through a funnel; reading a retention curve; explaining a segment.",materials:"Funnel and cohort explainer articles and examples.",keywords:["funnel analysis explained","cohort retention curve explained"],tasks:["Walk through a funnel's drop-offs","Read a retention curve aloud","Compare two cohorts"],output:"Walk a 'stakeholder' through a funnel and a retention curve, explaining what they show.",hw:"Describe a funnel's biggest drop-off and a likely cause."},
+    {n:"04",title:"A/B Tests & Experiments",goal:"Frame and explain an experiment and its result.",vocab:"A/B test, control, variant, hypothesis, significance, sample size, confidence, lift.",func:"Stating a hypothesis; explaining the setup; reporting a result with confidence level.",materials:"A/B testing explainers and case studies.",keywords:["A/B testing explained simply","experiment result interpretation"],tasks:["State a clear hypothesis","Explain a test setup","Report a result with confidence"],output:"Present an A/B test: hypothesis, setup, result, and what you'd do next.",hw:"Write up a test result in plain language."},
+    {n:"05",title:"Correlation, Causation & Significance",goal:"Reason carefully about what data does and doesn't show.",vocab:"correlation, causation, significance, noise, confounder, directional, spurious.",func:"Hedging appropriately (\u201Cthis correlates with\u2026 but\u2026\u201D); flagging confounders; expressing confidence honestly.",materials:"Articles on data-reasoning pitfalls; correlation/causation explainers.",keywords:["correlation causation explained","statistical significance plain english"],tasks:["Flag a correlation-vs-causation trap","Hedge a claim appropriately","Call out a confounder"],output:"Critique a too-strong data claim and restate it honestly.",hw:"Rewrite three overclaimed statements to be accurate."},
+    {n:"06",title:"Telling a Data Story",goal:"Turn numbers into a clear narrative.",vocab:"headline, finding, so what, narrative, context, implication, recommendation.",func:"Leading with the headline; giving the 'so what'; building a narrative; landing a recommendation.",materials:"Data-storytelling talks and articles.",keywords:["data storytelling examples","data story presentation"],tasks:["Find the headline in a dataset","Build a 3-beat data story","Land a 'so what'"],output:"Tell a 3-minute data story: headline, what it means, what to do.",hw:"Outline a data story from a given chart."},
+    {n:"07",title:"Making Recommendations",goal:"Make clear, evidence-based recommendations.",vocab:"based on this, recommend, option, trade-off, expected impact, confidence, next step.",func:"Recommending clearly; tying to evidence; stating confidence; offering options.",materials:"Examples of data-driven recommendations; decision-memo formats.",keywords:["data driven recommendation example","decision memo data"],tasks:["Make a recommendation from data","Tie it to evidence","Offer two options with trade-offs"],output:"Present a recommendation backed by data, with confidence and options.",hw:"Write a one-paragraph recommendation from a finding."},
+    {n:"08",title:"Presenting to Stakeholders",goal:"Present data clearly to non-analyst decision-makers.",vocab:"executive summary, headline, visual, takeaway, ask, decision needed.",func:"Leading with the answer; using visuals well; respecting the clock; framing the decision.",materials:"Examples of data presentations to leadership.",keywords:["presenting data to executives","data presentation stakeholders"],tasks:["Give a 1-minute data headline","Frame a decision for leadership","Present a chart clearly"],output:"Present a data finding to 'leadership' with a clear headline and ask.",hw:"Write an executive summary of a finding."},
+    {n:"09",title:"Handling Sceptical Questions",goal:"Defend data and method against tough questions.",vocab:"sample, method, confidence, limitation, assumption, robust, caveat.",func:"Defending method calmly; conceding limitations; distinguishing 'don't know' from 'not significant'.",materials:"Q&A on data presentations; articles on defending analysis.",keywords:["defending data analysis questions","handling skeptical stakeholders data"],tasks:["Defend a method under questioning","Concede a limitation honestly","Handle a 'do you really trust this?' question"],output:"Present a finding and defend it against sceptical questions about method and confidence.",hw:"List 5 tough questions on a finding and draft answers."},
+    {n:"10",title:"Putting It Together & Final Project",goal:"Deliver an end-to-end data story and defence; consolidate.",vocab:"headline, finding, recommendation, confidence, ask, next step.",func:"Full data-presentation arc: story, recommendation, Q&A defence.",materials:"Exemplary data presentations as models.",keywords:["best data presentation example","analytics presentation walkthrough"],tasks:["Deliver a full data story","Make and defend a recommendation","Handle a sceptical Q&A"],output:"Course consolidation + final-project prep: a full data story with recommendation and Q&A.",hw:"Prepare the assessment presentation."}
+  ],
+  assessment:{
+    title:"Mini-project: \u201CThe Data Story\u201D",
+    sub:"A realistic task checking clear explanation, honest reasoning and confident defence.",
+    steps:[
+      {t:"Tell",p:"Each learner presents a data story: headline, what it means, and a recommendation."},
+      {t:"Reason",p:"They explain an A/B test and reason honestly about significance and causation."},
+      {t:"Defend",p:"They handle sceptical questions about method, confidence and limitations."}
+    ],
+    grade:"clarity \u00b7 plain-English explanation \u00b7 honest reasoning \u00b7 defending method \u00b7 fluency + written component: an executive summary and a recommendation memo."
+  }
+}
+
+];
+
+/* ---- combine data + render ---- */
+const ALL = BLOCKS.concat(BLOCKS_2);
+const GROUP_LABEL = {role:"Role blocks: core disciplines", shared:"Shared blocks: studio-wide communication", deep:"Specialist blocks"};
+const GROUP_DOT = {role:"var(--accent-2)", shared:"var(--green)", deep:"var(--accent-3)"};
+const GROUP_ORDER = ["role","shared","deep"];
+
+/* ---- index nav ---- */
+const idx = document.getElementById("block-index");
+let idxHtml = "";
+GROUP_ORDER.forEach(g=>{
+  idxHtml += `<div class="index-group-label"><span class="dot" style="background:${GROUP_DOT[g]}"></span>${GROUP_LABEL[g]}</div><div class="index-grid">`;
+  ALL.filter(b=>b.group===g).forEach(b=>{
+    idxHtml += `<button class="index-card" data-g="${g}" data-target="block-${b.id}">
+      <span class="ic-tag mono">${b.tag}</span>
+      <span class="ic-title">${b.title}</span>
+      <svg class="ic-arrow" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>`;
+  });
+  idxHtml += `</div>`;
+});
+idx.innerHTML = idxHtml;
+idx.querySelectorAll(".index-card").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const el = document.getElementById(btn.dataset.target);
+    if(el) el.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+});
+
+/* ---- blocks ---- */
+const TG = {role:"tg-role", shared:"tg-shared", deep:"tg-deep"};
+function kw(arr){return arr.map(k=>`<span class="kw">${k}</span>`).join("");}
+function chipset(s){return s.chips.map(c=>`<span class="vchip">${c}</span>`).join("");}
+
+function moduleHtml(m){
+  return `<div class="module">
+    <div class="mod-head" role="button" tabindex="0" aria-expanded="false">
+      <span class="mod-num">${m.n}</span>
+      <div class="mod-titlewrap"><div class="mod-title">${m.title}</div><div class="mod-goal">${m.goal}</div></div>
+      <span class="mod-hours mono">3h</span>
+      <svg class="mod-chev" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="mod-body"><div class="mod-body-inner"><div class="mod-grid">
+      <div class="field"><div class="label">Vocabulary focus</div><p>${m.vocab}</p></div>
+      <div class="field func"><div class="label">Functional language</div><p>${m.func}</p></div>
+      <div class="field materials"><div class="label">Authentic material base</div><p>${m.materials}</p><p style="margin-top:8px">${kw(m.keywords)}</p></div>
+      <div class="field"><div class="label">Speaking tasks</div><ul class="tasklist">${m.tasks.map(t=>`<li>${t}</li>`).join("")}</ul></div>
+      <div class="field output"><div class="label">Final communicative output</div><div class="output-box">${m.output}</div></div>
+      <div class="field hw"><div class="label">Homework / self-study</div><p class="hw-text">${m.hw}</p></div>
+    </div></div></div>
+  </div>`;
+}
+
+function blockHtml(b){
+  const blockNum = String(ALL.indexOf(b)+1).padStart(2,"0");
+  return `<section class="block" id="block-${b.id}">
+    <div class="wrap">
+      <div class="block-top">
+        <span class="block-tag ${TG[b.group]} mono">${b.tag}</span>
+        <div style="flex:1;min-width:0">
+          <h2>${b.title}</h2>
+          <div class="b-sub">${b.subtitle}</div>
+          <div class="b-meta">
+            <span class="b-chip mono"><b>${blockNum}</b> · block</span>
+            <span class="b-chip mono">30 ac. hrs</span>
+            <span class="b-chip mono">10 modules</span>
+            <span class="b-chip mono">Level ${b.level}</span>
+            <span class="b-chip mono">${b.audience}</span>
+          </div>
+          <p class="b-blurb">${b.blurb}</p>
+        </div>
+      </div>
+
+      <div class="sub-h">Learning outcomes</div>
+      <div class="outcomes">${b.outcomes.map((o,i)=>`<div class="outcome"><span class="idx mono">${String(i+1).padStart(2,"0")}</span><p>${o}</p></div>`).join("")}</div>
+
+      <div class="sub-h">Course structure: 10 modules, 3h per module</div>
+      <div class="controls"><button class="ctrl-btn toggle-all">Expand all</button></div>
+      <div class="modules">${b.modules.map(moduleHtml).join("")}</div>
+
+      <div class="sub-h">Core vocabulary &amp; language</div>
+      <div class="vocab-grid">${b.vocabSets.map(s=>`<div class="vset"><h4>${s.h} <span class="vt mono">${s.tag}</span></h4><div class="chips">${chipset(s)}</div></div>`).join("")}</div>
+
+      <div class="sub-h">Assessment</div>
+      <div class="assess">
+        <h3>${b.assessment.title}</h3>
+        <p class="as-sub">${b.assessment.sub}</p>
+        <div class="assess-steps">${b.assessment.steps.map((s,i)=>`<div class="astep"><span class="num">${i+1}</span><div><div class="ttl">${s.t}</div><p>${s.p}</p></div></div>`).join("")}</div>
+        <p class="grade mono">ASSESSED ON → ${b.assessment.grade}</p>
+      </div>
+
+      <a class="back-top mono" href="#block-index">↑ Back to catalogue</a>
+    </div>
+  </section>`;
+}
+
+document.getElementById("blocks").innerHTML = ALL.map(blockHtml).join("");
+
+/* ---- accordion ---- */
+function toggle(mod){
+  const open = mod.classList.toggle("open");
+  mod.querySelector(".mod-head").setAttribute("aria-expanded", open);
+  syncBtns();
+}
+document.querySelectorAll(".module").forEach(mod=>{
+  const head = mod.querySelector(".mod-head");
+  head.addEventListener("click",()=>toggle(mod));
+  head.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle(mod);} });
+});
+function syncBtns(){
+  document.querySelectorAll(".block").forEach(block=>{
+    const mods=[...block.querySelectorAll(".module")];
+    const btn=block.querySelector(".toggle-all");
+    if(!btn) return;
+    btn.textContent = mods.every(m=>m.classList.contains("open")) ? "Collapse all" : "Expand all";
+  });
+}
+document.querySelectorAll(".toggle-all").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    const block = btn.closest(".block");
+    const mods=[...block.querySelectorAll(".module")];
+    const allOpen = mods.every(m=>m.classList.contains("open"));
+    mods.forEach(m=>{ m.classList.toggle("open", !allOpen); m.querySelector(".mod-head").setAttribute("aria-expanded", !allOpen); });
+    syncBtns();
+  });
+});
+
+</script>
+</body>
+</html>
